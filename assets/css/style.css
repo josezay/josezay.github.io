@@ -334,7 +334,7 @@ main > section.shop:not(.hero) { padding-top: calc(var(--head-pad) + var(--logo)
 }
 .woodcut { width: 100%; max-width: 360px; filter: invert(1) sepia(.35) brightness(.9); opacity: .9; }
 .woodcut--s { max-width: 120px; }
-.sobre-col .woodcut { max-width: clamp(160px, 18vw, 240px); margin-bottom: .6em; }
+.sobre-col .sobre-img { width: 100%; height: auto; max-width: clamp(200px, 24vw, 320px); margin-bottom: .6em; }
 .sobre-col p { font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.6; color: var(--bone-2); }
 .sobre-col p.sobre-big {
   margin-top: .9em;
