@@ -3158,23 +3158,23 @@ window.COVEN = {
    "h": 1750
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-12.webp",
-   "thumb": "assets/img/arte/sem-titulo-12-s.webp",
+   "nome": "Ballerina",
+   "img": "assets/img/arte/ballerina.webp",
+   "thumb": "assets/img/arte/ballerina-s.webp",
    "w": 1400,
    "h": 2099
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-13.webp",
-   "thumb": "assets/img/arte/sem-titulo-13-s.webp",
+   "nome": "Poison",
+   "img": "assets/img/arte/poison.webp",
+   "thumb": "assets/img/arte/poison-s.webp",
    "w": 1400,
    "h": 1400
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-14.webp",
-   "thumb": "assets/img/arte/sem-titulo-14-s.webp",
+   "nome": "Succubus",
+   "img": "assets/img/arte/succubus.webp",
+   "thumb": "assets/img/arte/succubus-s.webp",
    "w": 1400,
    "h": 1400
   },
@@ -3249,9 +3249,9 @@ window.COVEN = {
    "h": 934
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-25.webp",
-   "thumb": "assets/img/arte/sem-titulo-25-s.webp",
+   "nome": "Love me to Death",
+   "img": "assets/img/arte/love-me-to-death.webp",
+   "thumb": "assets/img/arte/love-me-to-death-s.webp",
    "w": 564,
    "h": 886
   },
@@ -3298,9 +3298,9 @@ window.COVEN = {
    "h": 1868
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-32.webp",
-   "thumb": "assets/img/arte/sem-titulo-32-s.webp",
+   "nome": "Fairy",
+   "img": "assets/img/arte/fairy.webp",
+   "thumb": "assets/img/arte/fairy-s.webp",
    "w": 1400,
    "h": 1959
   },
@@ -3319,9 +3319,9 @@ window.COVEN = {
    "h": 2100
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-35.webp",
-   "thumb": "assets/img/arte/sem-titulo-35-s.webp",
+   "nome": "Blessing",
+   "img": "assets/img/arte/blessing.webp",
+   "thumb": "assets/img/arte/blessing-s.webp",
    "w": 1000,
    "h": 1442
   },
@@ -3361,9 +3361,9 @@ window.COVEN = {
    "h": 2101
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-41.webp",
-   "thumb": "assets/img/arte/sem-titulo-41-s.webp",
+   "nome": "Ness",
+   "img": "assets/img/arte/ness.webp",
+   "thumb": "assets/img/arte/ness-s.webp",
    "w": 1200,
    "h": 960
   },
@@ -3410,9 +3410,9 @@ window.COVEN = {
    "h": 1880
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-48.webp",
-   "thumb": "assets/img/arte/sem-titulo-48-s.webp",
+   "nome": "Necromancer",
+   "img": "assets/img/arte/necromancer.webp",
+   "thumb": "assets/img/arte/necromancer-s.webp",
    "w": 1400,
    "h": 1400
   },
@@ -3522,9 +3522,9 @@ window.COVEN = {
    "h": 2106
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-64.webp",
-   "thumb": "assets/img/arte/sem-titulo-64-s.webp",
+   "nome": "Bayou",
+   "img": "assets/img/arte/bayou.webp",
+   "thumb": "assets/img/arte/bayou-s.webp",
    "w": 1400,
    "h": 1680
   },
@@ -3543,9 +3543,9 @@ window.COVEN = {
    "h": 1750
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-67.webp",
-   "thumb": "assets/img/arte/sem-titulo-67-s.webp",
+   "nome": "Deep",
+   "img": "assets/img/arte/deep.webp",
+   "thumb": "assets/img/arte/deep-s.webp",
    "w": 1400,
    "h": 2007
   },
@@ -3578,9 +3578,9 @@ window.COVEN = {
    "h": 1080
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-72.webp",
-   "thumb": "assets/img/arte/sem-titulo-72-s.webp",
+   "nome": "Jesus Heart",
+   "img": "assets/img/arte/jesus-heart.webp",
+   "thumb": "assets/img/arte/jesus-heart-s.webp",
    "w": 1400,
    "h": 1400
   },
@@ -3599,9 +3599,9 @@ window.COVEN = {
    "h": 1493
   },
   {
-   "nome": "",
-   "img": "assets/img/arte/sem-titulo-75.webp",
-   "thumb": "assets/img/arte/sem-titulo-75-s.webp",
+   "nome": "Sound of the Sky",
+   "img": "assets/img/arte/sound-of-the-sky.webp",
+   "thumb": "assets/img/arte/sound-of-the-sky-s.webp",
    "w": 1400,
    "h": 1701
   },
