@@ -220,7 +220,11 @@
     });
   }
   const ARTE = { id: 'arte', titulo: 'Fine Art', linha: 'Dspallanzani Fine Art', formato: 'Diversos tamanhos', preco: 'Sob consulta', galeria: true, legenda: true };
-  gallery($('#arte-grid'), C.arte.map(a => ({ ...a, rotulo: a.nome, alt: `${a.nome}, obra de Dspallanzani` })), ARTE);
+  // obra sem nome no site original: "Sem título", e o pedido pelo WhatsApp leva o número dela na galeria
+  gallery($('#arte-grid'), C.arte.map((a, i) => {
+    const nome = a.nome || 'Sem título';
+    return { ...a, nome, consulta: a.nome || `sem título (nº ${pad(i + 1)} do Art Shop)`, rotulo: nome, alt: `${nome}, obra de Dspallanzani` };
+  }), ARTE);
 
   // clipping: fotos e vídeos de divulgação das obras; não é produto (sem botão de compra), como as fotos das lojas
   const CLIP = { id: 'clipping', tipo: 'clipping', titulo: 'Clipping', linha: 'Dspallanzani Fine Art', galeria: true };
@@ -413,7 +417,7 @@
     ]);
     P.wa.hidden = semVenda; // foto de loja e clipping não são produto: sem botão de compra
     P.wa.textContent = line.id === 'arte' ? 'Consultar pelo WhatsApp ↗' : 'Comprar pelo WhatsApp ↗'; // obra é sob consulta
-    P.wa.href = wa(line.id === 'arte' ? `Olá, Coven! Tenho interesse na obra ${it.nome}.` : `Olá, Coven! Quero comprar ${line.titulo}: ${it.nome}.`);
+    P.wa.href = wa(line.id === 'arte' ? `Olá, Coven! Tenho interesse na obra ${it.consulta || it.nome}.` : `Olá, Coven! Quero comprar ${line.titulo}: ${it.nome}.`);
     P.ds.hidden = true;
     P.fine.textContent = semVenda ? ''
       : line.id === 'arte' ? 'Obras de Dspallanzani Fine Art. Diversos tamanhos, envio para todo o mundo.'

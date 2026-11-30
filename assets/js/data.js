@@ -15,6 +15,7 @@
      "thumb":    versão pequena da foto (560px) para o cartão da grade; o painel usa "img" (1400px)
    Campos de uma obra (Fine Art):
      "w", "h":   largura e altura da imagem em px — a galeria usa a proporção para montar as linhas sem saltos
+     "thumb":    versão pequena (560px) para a grade; o painel usa "img" (1400px) · "nome" vazio: a obra aparece como "Sem título"
    Fotos das lojas (loja446, loja469): { "img", "w", "h" }, com os mesmos "w"/"h" das obras
    Clipping (Fine Art): { "img" (1400px), "thumb" (560px, usada na grade), "w", "h" }; com "video" (MP4 H.264), "img" é o pôster */
 window.COVEN = {
@@ -2176,7 +2177,7 @@ window.COVEN = {
    "tipo": "releitura",
    "inspiracao": "Louis Vuitton — Imagination",
    "colab": "",
-   "esgotado": true,
+   "esgotado": false,
    "familia": "Cítrico aromático",
    "frase": "A fome que anda na neve se aquece em chá preto, gengibre e canela.",
    "piramide": {
@@ -3082,110 +3083,576 @@ window.COVEN = {
   {
    "nome": "Baba Yaga",
    "img": "assets/img/arte/baba-yaga.webp",
-   "w": 900,
-   "h": 603
+   "thumb": "assets/img/arte/baba-yaga-s.webp",
+   "w": 1000,
+   "h": 670
   },
   {
    "nome": "Release the Magic",
    "img": "assets/img/arte/release-the-magic.webp",
-   "w": 900,
-   "h": 1324
+   "thumb": "assets/img/arte/release-the-magic-s.webp",
+   "w": 1392,
+   "h": 2048
   },
   {
    "nome": "Saint George",
    "img": "assets/img/arte/saint-george.webp",
+   "thumb": "assets/img/arte/saint-george-s.webp",
    "w": 896,
    "h": 1280
   },
   {
    "nome": "Wendigo Girl",
    "img": "assets/img/arte/wendigo-girl.webp",
-   "w": 900,
-   "h": 1096
+   "thumb": "assets/img/arte/wendigo-girl-s.webp",
+   "w": 1400,
+   "h": 1706
   },
   {
    "nome": "Aquelarre",
    "img": "assets/img/arte/aquelarre.webp",
-   "w": 900,
-   "h": 1200
+   "thumb": "assets/img/arte/aquelarre-s.webp",
+   "w": 1400,
+   "h": 1867
   },
   {
    "nome": "Alice in Wonderland",
    "img": "assets/img/arte/alice-in-wonderland.webp",
-   "w": 900,
-   "h": 1308
+   "thumb": "assets/img/arte/alice-in-wonderland-s.webp",
+   "w": 1400,
+   "h": 2035
   },
   {
    "nome": "Watcher",
    "img": "assets/img/arte/watcher.webp",
-   "w": 900,
-   "h": 1131
+   "thumb": "assets/img/arte/watcher-s.webp",
+   "w": 1400,
+   "h": 1760
   },
   {
    "nome": "Farm",
    "img": "assets/img/arte/farm.webp",
-   "w": 900,
-   "h": 1129
+   "thumb": "assets/img/arte/farm-s.webp",
+   "w": 1400,
+   "h": 1756
   },
   {
    "nome": "Testament",
    "img": "assets/img/arte/testament.webp",
-   "w": 900,
-   "h": 1291
+   "thumb": "assets/img/arte/testament-s.webp",
+   "w": 1154,
+   "h": 1655
   },
   {
    "nome": "Winter Night",
    "img": "assets/img/arte/winter-night.webp",
-   "w": 900,
-   "h": 786
+   "thumb": "assets/img/arte/winter-night-s.webp",
+   "w": 1400,
+   "h": 1222
   },
   {
    "nome": "Ostara",
    "img": "assets/img/arte/ostara.webp",
-   "w": 900,
-   "h": 1125
+   "thumb": "assets/img/arte/ostara-s.webp",
+   "w": 1400,
+   "h": 1750
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-12.webp",
+   "thumb": "assets/img/arte/sem-titulo-12-s.webp",
+   "w": 1400,
+   "h": 2099
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-13.webp",
+   "thumb": "assets/img/arte/sem-titulo-13-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-14.webp",
+   "thumb": "assets/img/arte/sem-titulo-14-s.webp",
+   "w": 1400,
+   "h": 1400
   },
   {
    "nome": "Angelis Nocturnus",
    "img": "assets/img/arte/angelis-nocturnus.webp",
+   "thumb": "assets/img/arte/angelis-nocturnus-s.webp",
    "w": 871,
    "h": 1280
   },
   {
    "nome": "Spring Dream",
    "img": "assets/img/arte/spring-dream.webp",
-   "w": 900,
-   "h": 1428
+   "thumb": "assets/img/arte/spring-dream-s.webp",
+   "w": 1200,
+   "h": 1904
   },
   {
    "nome": "Entrance to Eden",
    "img": "assets/img/arte/entrance-to-eden.webp",
-   "w": 900,
-   "h": 1125
+   "thumb": "assets/img/arte/entrance-to-eden-s.webp",
+   "w": 1400,
+   "h": 1750
   },
   {
    "nome": "Luciferian",
    "img": "assets/img/arte/luciferian.webp",
-   "w": 900,
-   "h": 1200
+   "thumb": "assets/img/arte/luciferian-s.webp",
+   "w": 1000,
+   "h": 1333
   },
   {
    "nome": "Pool of Damned",
    "img": "assets/img/arte/pool-of-damned.webp",
-   "w": 900,
-   "h": 1324
+   "thumb": "assets/img/arte/pool-of-damned-s.webp",
+   "w": 1200,
+   "h": 1766
   },
   {
    "nome": "Communion",
    "img": "assets/img/arte/communion.webp",
-   "w": 900,
-   "h": 613
+   "thumb": "assets/img/arte/communion-s.webp",
+   "w": 1400,
+   "h": 953
   },
   {
    "nome": "Bring Balloons",
    "img": "assets/img/arte/bring-balloons.webp",
-   "w": 900,
-   "h": 1279
+   "thumb": "assets/img/arte/bring-balloons-s.webp",
+   "w": 1400,
+   "h": 1990
+  },
+  {
+   "nome": "Jezebel",
+   "img": "assets/img/arte/jezebel.webp",
+   "thumb": "assets/img/arte/jezebel-s.webp",
+   "w": 1400,
+   "h": 1980
+  },
+  {
+   "nome": "Embrace Darkness",
+   "img": "assets/img/arte/embrace-darkness.webp",
+   "thumb": "assets/img/arte/embrace-darkness-s.webp",
+   "w": 1400,
+   "h": 2100
+  },
+  {
+   "nome": "Rituale",
+   "img": "assets/img/arte/rituale.webp",
+   "thumb": "assets/img/arte/rituale-s.webp",
+   "w": 723,
+   "h": 934
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-25.webp",
+   "thumb": "assets/img/arte/sem-titulo-25-s.webp",
+   "w": 564,
+   "h": 886
+  },
+  {
+   "nome": "Comfort in Darkness",
+   "img": "assets/img/arte/comfort-in-darkness.webp",
+   "thumb": "assets/img/arte/comfort-in-darkness-s.webp",
+   "w": 920,
+   "h": 920
+  },
+  {
+   "nome": "Memento Mori",
+   "img": "assets/img/arte/memento-mori.webp",
+   "thumb": "assets/img/arte/memento-mori-s.webp",
+   "w": 1400,
+   "h": 1945
+  },
+  {
+   "nome": "Ave Satanas",
+   "img": "assets/img/arte/ave-satanas.webp",
+   "thumb": "assets/img/arte/ave-satanas-s.webp",
+   "w": 1400,
+   "h": 1680
+  },
+  {
+   "nome": "Asmodeus",
+   "img": "assets/img/arte/asmodeus.webp",
+   "thumb": "assets/img/arte/asmodeus-s.webp",
+   "w": 1400,
+   "h": 1392
+  },
+  {
+   "nome": "Portrait",
+   "img": "assets/img/arte/portrait.webp",
+   "thumb": "assets/img/arte/portrait-s.webp",
+   "w": 1000,
+   "h": 1389
+  },
+  {
+   "nome": "Agnes",
+   "img": "assets/img/arte/agnes.webp",
+   "thumb": "assets/img/arte/agnes-s.webp",
+   "w": 1400,
+   "h": 1868
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-32.webp",
+   "thumb": "assets/img/arte/sem-titulo-32-s.webp",
+   "w": 1400,
+   "h": 1959
+  },
+  {
+   "nome": "Bathory",
+   "img": "assets/img/arte/bathory.webp",
+   "thumb": "assets/img/arte/bathory-s.webp",
+   "w": 1400,
+   "h": 2100
+  },
+  {
+   "nome": "In Nomine",
+   "img": "assets/img/arte/in-nomine.webp",
+   "thumb": "assets/img/arte/in-nomine-s.webp",
+   "w": 1400,
+   "h": 2100
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-35.webp",
+   "thumb": "assets/img/arte/sem-titulo-35-s.webp",
+   "w": 1000,
+   "h": 1442
+  },
+  {
+   "nome": "Bloody Party",
+   "img": "assets/img/arte/bloody-party.webp",
+   "thumb": "assets/img/arte/bloody-party-s.webp",
+   "w": 1400,
+   "h": 1977
+  },
+  {
+   "nome": "Caliope",
+   "img": "assets/img/arte/caliope.webp",
+   "thumb": "assets/img/arte/caliope-s.webp",
+   "w": 1400,
+   "h": 2004
+  },
+  {
+   "nome": "Hosts",
+   "img": "assets/img/arte/hosts.webp",
+   "thumb": "assets/img/arte/hosts-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Invocation",
+   "img": "assets/img/arte/invocation.webp",
+   "thumb": "assets/img/arte/invocation-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Circe",
+   "img": "assets/img/arte/circe.webp",
+   "thumb": "assets/img/arte/circe-s.webp",
+   "w": 1400,
+   "h": 2101
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-41.webp",
+   "thumb": "assets/img/arte/sem-titulo-41-s.webp",
+   "w": 1200,
+   "h": 960
+  },
+  {
+   "nome": "Iris",
+   "img": "assets/img/arte/iris.webp",
+   "thumb": "assets/img/arte/iris-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Melancholy",
+   "img": "assets/img/arte/melancholy.webp",
+   "thumb": "assets/img/arte/melancholy-s.webp",
+   "w": 1200,
+   "h": 1500
+  },
+  {
+   "nome": "Napoleon",
+   "img": "assets/img/arte/napoleon.webp",
+   "thumb": "assets/img/arte/napoleon-s.webp",
+   "w": 500,
+   "h": 708
+  },
+  {
+   "nome": "Nephilin",
+   "img": "assets/img/arte/nephilin.webp",
+   "thumb": "assets/img/arte/nephilin-s.webp",
+   "w": 1400,
+   "h": 2176
+  },
+  {
+   "nome": "Hecate",
+   "img": "assets/img/arte/hecate.webp",
+   "thumb": "assets/img/arte/hecate-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Medee",
+   "img": "assets/img/arte/medee.webp",
+   "thumb": "assets/img/arte/medee-s.webp",
+   "w": 1400,
+   "h": 1880
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-48.webp",
+   "thumb": "assets/img/arte/sem-titulo-48-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Plague",
+   "img": "assets/img/arte/plague.webp",
+   "thumb": "assets/img/arte/plague-s.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "nome": "Lady Lake",
+   "img": "assets/img/arte/lady-lake.webp",
+   "thumb": "assets/img/arte/lady-lake-s.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "nome": "Oni",
+   "img": "assets/img/arte/oni.webp",
+   "thumb": "assets/img/arte/oni-s.webp",
+   "w": 1400,
+   "h": 1868
+  },
+  {
+   "nome": "Parvati",
+   "img": "assets/img/arte/parvati.webp",
+   "thumb": "assets/img/arte/parvati-s.webp",
+   "w": 1365,
+   "h": 2048
+  },
+  {
+   "nome": "Raven Queen",
+   "img": "assets/img/arte/raven-queen.webp",
+   "thumb": "assets/img/arte/raven-queen-s.webp",
+   "w": 1400,
+   "h": 1820
+  },
+  {
+   "nome": "Punishment",
+   "img": "assets/img/arte/punishment.webp",
+   "thumb": "assets/img/arte/punishment-s.webp",
+   "w": 1200,
+   "h": 1706
+  },
+  {
+   "nome": "Pray for the Echo",
+   "img": "assets/img/arte/pray-for-the-echo.webp",
+   "thumb": "assets/img/arte/pray-for-the-echo-s.webp",
+   "w": 1400,
+   "h": 1743
+  },
+  {
+   "nome": "Familiar",
+   "img": "assets/img/arte/familiar.webp",
+   "thumb": "assets/img/arte/familiar-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Baco's Song",
+   "img": "assets/img/arte/bacos-song.webp",
+   "thumb": "assets/img/arte/bacos-song-s.webp",
+   "w": 1200,
+   "h": 1698
+  },
+  {
+   "nome": "Sacrament",
+   "img": "assets/img/arte/sacrament.webp",
+   "thumb": "assets/img/arte/sacrament-s.webp",
+   "w": 1400,
+   "h": 1401
+  },
+  {
+   "nome": "Post Mortem",
+   "img": "assets/img/arte/post-mortem.webp",
+   "thumb": "assets/img/arte/post-mortem-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Sacrifice",
+   "img": "assets/img/arte/sacrifice.webp",
+   "thumb": "assets/img/arte/sacrifice-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Exodus 22:18",
+   "img": "assets/img/arte/exodus-22-18.webp",
+   "thumb": "assets/img/arte/exodus-22-18-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Reputation",
+   "img": "assets/img/arte/reputation.webp",
+   "thumb": "assets/img/arte/reputation-s.webp",
+   "w": 1400,
+   "h": 1750
+  },
+  {
+   "nome": "Vibora",
+   "img": "assets/img/arte/vibora.webp",
+   "thumb": "assets/img/arte/vibora-s.webp",
+   "w": 1400,
+   "h": 2106
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-64.webp",
+   "thumb": "assets/img/arte/sem-titulo-64-s.webp",
+   "w": 1400,
+   "h": 1680
+  },
+  {
+   "nome": "Primal Chaos",
+   "img": "assets/img/arte/primal-chaos.webp",
+   "thumb": "assets/img/arte/primal-chaos-s.webp",
+   "w": 1400,
+   "h": 2007
+  },
+  {
+   "nome": "Storm Queen",
+   "img": "assets/img/arte/storm-queen.webp",
+   "thumb": "assets/img/arte/storm-queen-s.webp",
+   "w": 1400,
+   "h": 1750
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-67.webp",
+   "thumb": "assets/img/arte/sem-titulo-67-s.webp",
+   "w": 1400,
+   "h": 2007
+  },
+  {
+   "nome": "Submission",
+   "img": "assets/img/arte/submission.webp",
+   "thumb": "assets/img/arte/submission-s.webp",
+   "w": 1400,
+   "h": 1729
+  },
+  {
+   "nome": "Healer",
+   "img": "assets/img/arte/healer.webp",
+   "thumb": "assets/img/arte/healer-s.webp",
+   "w": 1400,
+   "h": 1960
+  },
+  {
+   "nome": "The Cult",
+   "img": "assets/img/arte/the-cult.webp",
+   "thumb": "assets/img/arte/the-cult-s.webp",
+   "w": 1400,
+   "h": 2100
+  },
+  {
+   "nome": "Twins",
+   "img": "assets/img/arte/twins.webp",
+   "thumb": "assets/img/arte/twins-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-72.webp",
+   "thumb": "assets/img/arte/sem-titulo-72-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "The Ghost",
+   "img": "assets/img/arte/the-ghost.webp",
+   "thumb": "assets/img/arte/the-ghost-s.webp",
+   "w": 1400,
+   "h": 2100
+  },
+  {
+   "nome": "Talk to an Angel",
+   "img": "assets/img/arte/talk-to-an-angel.webp",
+   "thumb": "assets/img/arte/talk-to-an-angel-s.webp",
+   "w": 1400,
+   "h": 1493
+  },
+  {
+   "nome": "",
+   "img": "assets/img/arte/sem-titulo-75.webp",
+   "thumb": "assets/img/arte/sem-titulo-75-s.webp",
+   "w": 1400,
+   "h": 1701
+  },
+  {
+   "nome": "Secret Garden",
+   "img": "assets/img/arte/secret-garden.webp",
+   "thumb": "assets/img/arte/secret-garden-s.webp",
+   "w": 1400,
+   "h": 2007
+  },
+  {
+   "nome": "Gorgon in the Sea",
+   "img": "assets/img/arte/gorgon-in-the-sea.webp",
+   "thumb": "assets/img/arte/gorgon-in-the-sea-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Subway",
+   "img": "assets/img/arte/subway.webp",
+   "thumb": "assets/img/arte/subway-s.webp",
+   "w": 1400,
+   "h": 2499
+  },
+  {
+   "nome": "Aquila",
+   "img": "assets/img/arte/aquila.webp",
+   "thumb": "assets/img/arte/aquila-s.webp",
+   "w": 1200,
+   "h": 1022
+  },
+  {
+   "nome": "Bird Catcher",
+   "img": "assets/img/arte/bird-catcher.webp",
+   "thumb": "assets/img/arte/bird-catcher-s.webp",
+   "w": 1400,
+   "h": 1749
+  },
+  {
+   "nome": "Constance",
+   "img": "assets/img/arte/constance.webp",
+   "thumb": "assets/img/arte/constance-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "nome": "Nemesis",
+   "img": "assets/img/arte/nemesis.webp",
+   "thumb": "assets/img/arte/nemesis-s.webp",
+   "w": 1400,
+   "h": 1940
   }
  ],
  "clipping": [
