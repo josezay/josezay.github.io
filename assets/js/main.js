@@ -98,6 +98,8 @@
       nmBySlug[f.slug].classList.toggle('is-dim', !on);
       liBySlug[f.slug].hidden = !on;
     });
+    // a inspiração só aparece no filtro Releituras e nos das parcerias (Rede Vamp, Encantaria…)
+    grid.classList.toggle('grid--releitura', k === 'releitura' || k.startsWith('colab:'));
     setParceria(k);
   }));
 
