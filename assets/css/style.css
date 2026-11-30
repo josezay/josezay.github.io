@@ -427,6 +427,8 @@ main > section.shop:not(.hero) { padding-top: calc(var(--head-pad) + var(--logo)
 .card-n, .card-m { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
 .card-n { margin-top: 14px; }
 .card-t { display: block; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.05; margin: 6px 0 6px; }
+/* releituras: o perfume que inspirou, por último, para nome e preço ficarem alinhados entre os cartões */
+.card-i { display: block; font-style: italic; font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.25; color: var(--bone-2); margin-top: 8px; }
 
 .discovery {
   margin-top: clamp(72px, 10vw, 140px);

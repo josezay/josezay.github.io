@@ -68,7 +68,9 @@
     `<span class="card-img"><img src="${f.thumb}" alt="" loading="lazy" decoding="async"></span>` +
     `<span class="card-n">Nº ${pad(f.n)}${f.esgotado ? ' · Esgotado' : ''}${f.video ? ' · ▶ Filme' : ''}</span>` +
     `<span class="card-t">${esc(f.nome)}</span>` +
-    `<span class="card-m">${tipoCurto(f)} · ${f.volume} · ${f.preco}</span></button></li>`).join('');
+    `<span class="card-m">${tipoCurto(f)} · ${f.volume} · ${f.preco}</span>` +
+    (f.tipo === 'releitura' && f.inspiracao ? `<span class="card-i">Inspirado em ${esc(f.inspiracao)}</span>` : '') +
+    `</button></li>`).join('');
 
   const nmBySlug = Object.fromEntries($$('.nm', idx).map(b => [b.dataset.slug, b]));
   const liBySlug = Object.fromEntries($$('li', grid).map(li => [li.dataset.slug, li]));
