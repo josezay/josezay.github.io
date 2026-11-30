@@ -396,6 +396,7 @@
     P.frase.classList.remove('p-frase--longa');
     P.desc.innerHTML = texto.map(t => `<p>${esc(t)}</p>`).join('');
     P.spec.innerHTML = specRows([
+      ...(it.notas || []), // [rótulo, notas] — ex.: ["Saída", "Artemísia (…)"]
       ['Formato', it.sub ? '' : line.formato],
       ['Valor', it.preco || line.preco, 'is-price'],
     ]);

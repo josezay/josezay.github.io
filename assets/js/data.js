@@ -2453,72 +2453,120 @@ window.COVEN = {
    "itens": [
     {
      "nome": "Midsummer",
-     "texto": [
-      "Artemísia, cedro, carvalho"
+     "texto": [],
+     "notas": [
+      ["Saída", "Artemísia (frescor herbal e místico)"],
+      ["Corpo", "Amêndoas (conforto adocicado e aveludado)"],
+      ["Fundo", "Cedro e Carvalho (profundidade amadeirada e envolvente)"]
      ],
      "img": "assets/img/apothecary/home-spray/01.webp"
     },
     {
      "nome": "Dollhouse",
      "texto": [],
+     "notas": [
+      ["Saída", "Pêssego (doçura frutada e delicada)"],
+      ["Corpo", "Violeta e Jasmim (floral romântico e atalcado)"],
+      ["Fundo", "Baunilha, Sândalo e Âmbar (conforto cremoso e envolvente)"]
+     ],
      "img": "assets/img/apothecary/home-spray/02.webp"
     },
     {
      "nome": "Pagan",
      "texto": [],
+     "notas": [
+      ["Saída", "Folhas Secas (toque terroso, outonal e natural)"],
+      ["Corpo", "Floresta (frescor verde, úmido e selvagem)"],
+      ["Fundo", "Vetiver e Cedro (profundidade amadeirada, ancestral e protetora)"]
+     ],
      "img": "assets/img/apothecary/home-spray/03.webp"
     },
     {
      "nome": "Vampire Blood",
      "texto": [],
+     "notas": [
+      ["Saída", "Coco (cremosidade exótica e hipnótica)"],
+      ["Corpo", "Rosa, Íris e Violeta (floral gótico, aveludado e aristocrático)"],
+      ["Fundo", "Fava Tonka (doçura quente, intensa e sedutora)"]
+     ],
      "img": "assets/img/apothecary/home-spray/04.webp"
     },
     {
      "nome": "Fairytale",
      "texto": [],
+     "notas": [
+      ["Saída", "Framboesa, Cereja e Morango (doçura frutada, alegre e mágica)"],
+      ["Corpo", "Sândalo e Âmbar (cremosidade dourada e encantadora)"],
+      ["Fundo", "Musk (conforto macio, limpo e envolvente)"]
+     ],
      "img": "assets/img/apothecary/home-spray/05.webp"
     },
     {
      "nome": "Lux Aurora",
-     "texto": [
-      "Jasmim branco"
+     "texto": [],
+     "notas": [
+      ["Saída/Corpo", "Lírio-do-Vale e Jasmim (floral branco, luminoso e cristalino)"],
+      ["Fundo", "Ambergris e Musk (frescor sofisticado, macio e envolvente)"]
      ],
      "img": "assets/img/apothecary/home-spray/06.webp"
     },
     {
      "nome": "Poison Apple",
      "texto": [],
+     "notas": [
+      ["Saída", "Maçã Verde (frescor crocante, vibrante e revigorante)"],
+      ["Corpo", "Pera e Violeta (equilíbrio frutado suculento com toque floral delicado)"],
+      ["Fundo", "Musk (conforto limpo, macio e duradouro)"]
+     ],
      "img": "assets/img/apothecary/home-spray/07.webp"
     },
     {
      "nome": "Queen Bee",
-     "texto": [
-      "Flor de laranjeira"
+     "texto": [],
+     "notas": [
+      ["Saída", "Limão e Laranja (frescor cítrico, solar e vibrante)"],
+      ["Corpo", "Flor de Laranjeira (floral luminoso, doce e elegante)"],
+      ["Fundo", "Patchouli (toque terroso, sofisticado e marcante)"]
      ],
      "img": "assets/img/apothecary/home-spray/08.webp"
     },
     {
      "nome": "Mermaid",
-     "texto": [
-      "Notas marinhas"
+     "texto": [],
+     "notas": [
+      ["Saída", "Notas Aquáticas e Algas (frescor marinho, salgado e revitalizante)"],
+      ["Corpo", "Lírio-do-Vale e Violeta (floral cristalino, delicado e etéreo)"],
+      ["Fundo", "Musk (conforto limpo, macio e envolvente)"]
      ],
      "img": "assets/img/apothecary/home-spray/09.webp"
     },
     {
      "nome": "Voodoo Love",
      "texto": [],
+     "notas": [
+      ["Saída", "Notas Verdes (frescor herbal, intenso e revitalizante)"],
+      ["Corpo/Fundo", "Folhas de Figo (toque botânico, aveludado e misterioso)"]
+     ],
      "img": "assets/img/apothecary/home-spray/10.webp"
     },
     {
      "nome": "Holy Water",
-     "texto": [
-      "Verbena, capim-santo"
+     "texto": [],
+     "notas": [
+      ["Saída", "Capim-Santo e Verbena (frescor cítrico, herbal e purificador)"],
+      ["Corpo", "Musgo de Carvalho (toque terroso, ancestral e protetor)"],
+      ["Fundo", "Musk (conforto limpo, leve e sereno)"]
      ],
      "img": "assets/img/apothecary/home-spray/11.webp"
     },
     {
      "nome": "Poison",
      "texto": [],
+     "notas": [
+      ["Saída", "Figo (doçura cremosa, exótica e intrigante)"],
+      ["Corpo", "Tuberosa, Jasmim e Íris (floral branco narcótico, intenso e aveludado)"],
+      ["Fundo", "Ambergris e Musk (calor magnético, sensual e duradouro)"]
+     ],
      "img": "assets/img/apothecary/home-spray/12.webp"
     }
    ],
