@@ -15,7 +15,8 @@
      "thumb":    versão pequena da foto (560px) para o cartão da grade; o painel usa "img" (1400px)
    Campos de uma obra (Fine Art):
      "w", "h":   largura e altura da imagem em px — a galeria usa a proporção para montar as linhas sem saltos
-   Fotos das lojas (loja446, loja469): { "img", "w", "h" }, com os mesmos "w"/"h" das obras */
+   Fotos das lojas (loja446, loja469): { "img", "w", "h" }, com os mesmos "w"/"h" das obras
+   Clipping (Fine Art): { "img" (1400px), "thumb" (560px, usada na grade), "w", "h" }; com "video" (MP4 H.264), "img" é o pôster */
 window.COVEN = {
  "fragrancias": [
   {
@@ -241,7 +242,7 @@ window.COVEN = {
    "nome": "Baphomet",
    "sub": "Solve et Coagula",
    "volume": "100 ml",
-   "preco": "R$ 190",
+   "preco": "R$ 220",
    "tipo": "releitura",
    "inspiracao": "Louis Vuitton — L'Immensité",
    "colab": "",
@@ -1830,7 +1831,7 @@ window.COVEN = {
    "slug": "samhain",
    "nome": "Samhain",
    "sub": "Pumpkin Spice Latte · Edição limitada",
-   "volume": "50 ml",
+   "volume": "60 ml",
    "preco": "R$ 190",
    "tipo": "criacao",
    "inspiracao": "",
@@ -2171,17 +2172,17 @@ window.COVEN = {
    "nome": "Wendigo",
    "sub": "",
    "volume": "100 ml",
-   "preco": "R$ 190",
+   "preco": "R$ 220",
    "tipo": "releitura",
-   "inspiracao": "Versace — Pour Homme",
+   "inspiracao": "Louis Vuitton — Imagination",
    "colab": "",
    "esgotado": true,
-   "familia": "Aromático fougère",
-   "frase": "A fome que anda na neve, entre folha de figo e pimenta-preta.",
+   "familia": "Cítrico aromático",
+   "frase": "A fome que anda na neve se aquece em chá preto, gengibre e canela.",
    "piramide": {
-    "topo": "Bergamota da Calábria, Notas Aquáticas, Toranja e Folha de Figo",
-    "coracao": "Ambroxan, Pimenta Preta, Patchouli, Folha de Violeta e Papiro",
-    "fundo": "Incenso, Almíscar, Fava Tonka e Açafrão"
+    "topo": "Cidra, Bergamota da Calábria e Laranja Siciliana",
+    "coracao": "Néroli Tunisiano, Gengibre da Nigéria e Canela do Ceilão",
+    "fundo": "Chá Preto Chinês, Ambroxan, Madeira Guaiac e Olíbano"
    },
    "notas": "",
    "formato": "Parfum",
@@ -3097,8 +3098,8 @@ window.COVEN = {
    "h": 1280
   },
   {
-   "nome": "Lullaby",
-   "img": "assets/img/arte/lullaby.webp",
+   "nome": "Wendigo Girl",
+   "img": "assets/img/arte/wendigo-girl.webp",
    "w": 900,
    "h": 1096
   },
@@ -3109,8 +3110,8 @@ window.COVEN = {
    "h": 1200
   },
   {
-   "nome": "Lacrima",
-   "img": "assets/img/arte/lacrima.webp",
+   "nome": "Alice in Wonderland",
+   "img": "assets/img/arte/alice-in-wonderland.webp",
    "w": 900,
    "h": 1308
   },
@@ -3185,6 +3186,305 @@ window.COVEN = {
    "img": "assets/img/arte/bring-balloons.webp",
    "w": 900,
    "h": 1279
+  }
+ ],
+ "clipping": [
+  {
+   "img": "assets/img/clipping/01.webp",
+   "thumb": "assets/img/clipping/01-s.webp",
+   "w": 720,
+   "h": 720,
+   "video": "assets/video/clipping/01.mp4"
+  },
+  {
+   "img": "assets/img/clipping/02.webp",
+   "thumb": "assets/img/clipping/02-s.webp",
+   "w": 1071,
+   "h": 720
+  },
+  {
+   "img": "assets/img/clipping/03.webp",
+   "thumb": "assets/img/clipping/03-s.webp",
+   "w": 718,
+   "h": 920
+  },
+  {
+   "img": "assets/img/clipping/04.webp",
+   "thumb": "assets/img/clipping/04-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/05.webp",
+   "thumb": "assets/img/clipping/05-s.webp",
+   "w": 644,
+   "h": 822
+  },
+  {
+   "img": "assets/img/clipping/06.webp",
+   "thumb": "assets/img/clipping/06-s.webp",
+   "w": 662,
+   "h": 874
+  },
+  {
+   "img": "assets/img/clipping/07.webp",
+   "thumb": "assets/img/clipping/07-s.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/08.webp",
+   "thumb": "assets/img/clipping/08-s.webp",
+   "w": 1400,
+   "h": 768
+  },
+  {
+   "img": "assets/img/clipping/09.webp",
+   "thumb": "assets/img/clipping/09-s.webp",
+   "w": 500,
+   "h": 500
+  },
+  {
+   "img": "assets/img/clipping/10.webp",
+   "thumb": "assets/img/clipping/10-s.webp",
+   "w": 1000,
+   "h": 1000
+  },
+  {
+   "img": "assets/img/clipping/11.webp",
+   "thumb": "assets/img/clipping/11-s.webp",
+   "w": 871,
+   "h": 504
+  },
+  {
+   "img": "assets/img/clipping/12.webp",
+   "thumb": "assets/img/clipping/12-s.webp",
+   "w": 590,
+   "h": 972
+  },
+  {
+   "img": "assets/img/clipping/13.webp",
+   "thumb": "assets/img/clipping/13-s.webp",
+   "w": 720,
+   "h": 1131
+  },
+  {
+   "img": "assets/img/clipping/14.webp",
+   "thumb": "assets/img/clipping/14-s.webp",
+   "w": 720,
+   "h": 1249
+  },
+  {
+   "img": "assets/img/clipping/15.webp",
+   "thumb": "assets/img/clipping/15-s.webp",
+   "w": 720,
+   "h": 1166
+  },
+  {
+   "img": "assets/img/clipping/16.webp",
+   "thumb": "assets/img/clipping/16-s.webp",
+   "w": 518,
+   "h": 698
+  },
+  {
+   "img": "assets/img/clipping/17.webp",
+   "thumb": "assets/img/clipping/17-s.webp",
+   "w": 518,
+   "h": 580
+  },
+  {
+   "img": "assets/img/clipping/18.webp",
+   "thumb": "assets/img/clipping/18-s.webp",
+   "w": 518,
+   "h": 651
+  },
+  {
+   "img": "assets/img/clipping/19.webp",
+   "thumb": "assets/img/clipping/19-s.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/20.webp",
+   "thumb": "assets/img/clipping/20-s.webp",
+   "w": 1280,
+   "h": 622
+  },
+  {
+   "img": "assets/img/clipping/21.webp",
+   "thumb": "assets/img/clipping/21-s.webp",
+   "w": 848,
+   "h": 480,
+   "video": "assets/video/clipping/21.mp4"
+  },
+  {
+   "img": "assets/img/clipping/22.webp",
+   "thumb": "assets/img/clipping/22-s.webp",
+   "w": 720,
+   "h": 1423
+  },
+  {
+   "img": "assets/img/clipping/23.webp",
+   "thumb": "assets/img/clipping/23-s.webp",
+   "w": 511,
+   "h": 511
+  },
+  {
+   "img": "assets/img/clipping/24.webp",
+   "thumb": "assets/img/clipping/24-s.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/25.webp",
+   "thumb": "assets/img/clipping/25-s.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/26.webp",
+   "thumb": "assets/img/clipping/26-s.webp",
+   "w": 720,
+   "h": 812
+  },
+  {
+   "img": "assets/img/clipping/27.webp",
+   "thumb": "assets/img/clipping/27-s.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/28.webp",
+   "thumb": "assets/img/clipping/28-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/29.webp",
+   "thumb": "assets/img/clipping/29-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/30.webp",
+   "thumb": "assets/img/clipping/30-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/31.webp",
+   "thumb": "assets/img/clipping/31-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/32.webp",
+   "thumb": "assets/img/clipping/32-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/33.webp",
+   "thumb": "assets/img/clipping/33-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/34.webp",
+   "thumb": "assets/img/clipping/34-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/35.webp",
+   "thumb": "assets/img/clipping/35-s.webp",
+   "w": 608,
+   "h": 608
+  },
+  {
+   "img": "assets/img/clipping/36.webp",
+   "thumb": "assets/img/clipping/36-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/37.webp",
+   "thumb": "assets/img/clipping/37-s.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "img": "assets/img/clipping/38.webp",
+   "thumb": "assets/img/clipping/38-s.webp",
+   "w": 1280,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/39.webp",
+   "thumb": "assets/img/clipping/39-s.webp",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "img": "assets/img/clipping/40.webp",
+   "thumb": "assets/img/clipping/40-s.webp",
+   "w": 848,
+   "h": 480,
+   "video": "assets/video/clipping/40.mp4"
+  },
+  {
+   "img": "assets/img/clipping/41.webp",
+   "thumb": "assets/img/clipping/41-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/42.webp",
+   "thumb": "assets/img/clipping/42-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/43.webp",
+   "thumb": "assets/img/clipping/43-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/44.webp",
+   "thumb": "assets/img/clipping/44-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/45.webp",
+   "thumb": "assets/img/clipping/45-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/46.webp",
+   "thumb": "assets/img/clipping/46-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/47.webp",
+   "thumb": "assets/img/clipping/47-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/48.webp",
+   "thumb": "assets/img/clipping/48-s.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "img": "assets/img/clipping/49.webp",
+   "thumb": "assets/img/clipping/49-s.webp",
+   "w": 1400,
+   "h": 1400
   }
  ],
  "loja446": [

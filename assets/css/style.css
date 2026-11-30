@@ -519,6 +519,17 @@ main > section.shop:not(.hero) { padding-top: calc(var(--head-pad) + var(--logo)
 .jgrid--loja { --row: clamp(110px, 10vw, 160px); gap: clamp(8px, .9vw, 12px); }
 .jgrid--loja img { filter: saturate(.75); }
 .jgrid--loja button:hover img { opacity: 1; filter: none; }
+/* clipping (Fine Art): fotos e vídeos de divulgação, em linhas mais baixas; ▶ marca os vídeos */
+.clipping { margin-top: clamp(80px, 10vw, 150px); }
+.jgrid--clip { --row: clamp(120px, 12vw, 190px); gap: clamp(8px, .9vw, 12px); margin-top: clamp(28px, 3.4vw, 48px); }
+.jgrid--clip button { position: relative; }
+.jg-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 44px; height: 44px; padding-left: 3px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: rgba(7, 7, 7, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-size: 13px; color: var(--bone); pointer-events: none;
+}
 
 /* ==========================================================================
    Lojas físicas — texto do site original

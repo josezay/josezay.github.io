@@ -211,7 +211,8 @@
   function gallery(ul, list, line) {
     ul.innerHTML = list.map((a, i) =>
       `<li style="--ar:${ratio(a).toFixed(3)}"><button type="button" data-i="${i}"${line.legenda ? '' : ` aria-label="${esc(a.rotulo)}"`}>` +
-      `<img src="${a.img}" alt=""${a.w && a.h ? ` width="${a.w}" height="${a.h}"` : ''} loading="lazy" decoding="async">` +
+      `<img src="${a.thumb || a.img}" alt=""${a.w && a.h ? ` width="${a.w}" height="${a.h}"` : ''} loading="lazy" decoding="async">` +
+      `${a.video ? '<span class="jg-play" aria-hidden="true">▶</span>' : ''}` +
       `${line.legenda ? `<span class="k">${esc(a.nome)}</span>` : ''}</button></li>`).join('');
     ul.addEventListener('click', e => {
       const b = e.target.closest('[data-i]');
@@ -220,6 +221,13 @@
   }
   const ARTE = { id: 'arte', titulo: 'Fine Art', linha: 'Dspallanzani Fine Art', formato: 'Diversos tamanhos', preco: 'Sob consulta', galeria: true, legenda: true };
   gallery($('#arte-grid'), C.arte.map(a => ({ ...a, rotulo: a.nome, alt: `${a.nome}, obra de Dspallanzani` })), ARTE);
+
+  // clipping: fotos e vídeos de divulgação das obras; não é produto (sem botão de compra), como as fotos das lojas
+  const CLIP = { id: 'clipping', tipo: 'clipping', titulo: 'Clipping', linha: 'Dspallanzani Fine Art', galeria: true };
+  gallery($('#clip-grid'), (C.clipping || []).map((a, i) => {
+    const r = `Clipping, ${a.video ? 'vídeo' : 'imagem'} ${i + 1}`;
+    return { ...a, nome: 'Clipping', sub: a.video ? 'Vídeo' : 'Imagem', rotulo: r, alt: r };
+  }), CLIP);
 
   // fotos das lojas: os textos do visualizador saem do próprio cartão da loja (nome, número, frase e endereço)
   $$('.jgrid--loja').forEach(ul => {
@@ -275,7 +283,9 @@
         $('.panel-media', panel).style.setProperty('--film-poster', `url("${new URL(f.poster || f.img, location.href).href}")`);
       }
       PC.hidden = false;
-      setMedia(reduce ? 'img' : 'video');
+      // só vídeo (clipping): não há foto para alternar, sobram Filme e Som
+      $('[data-media="img"]', PC).hidden = !!f.soFilme;
+      setMedia(reduce ? (f.soFilme ? 'video' : 'img') : 'video');
     } else {
       PV.pause();
       PV.hidden = true;
@@ -368,17 +378,18 @@
   function renderItem(it, line, i, total) {
     const gal = !!line.galeria;
     const loja = line.tipo === 'loja';
+    const semVenda = loja || line.tipo === 'clipping'; // fotos de loja e clipping não são produto
     panel.classList.toggle('panel--gallery', gal);
     panel.classList.remove('panel--fotos');
     setImage(it.img, it.alt || it.nome);
-    setFilm(null);
+    setFilm(it.video ? { ...it, soFilme: true } : null); // vídeo do clipping
     P.thumbs.hidden = !gal;
     if (gal) {
       // miniaturas da galeria aberta (refeitas só quando se troca de galeria)
       if (P.thumbs.dataset.line !== line.id) {
         P.thumbs.innerHTML = ctx.list.map((a, j) =>
-          `<button type="button" data-thumb="${j}" aria-label="${esc(a.rotulo || a.nome)}"><img src="${a.img}" alt="" loading="lazy" decoding="async"></button>`).join('');
-        P.thumbs.setAttribute('aria-label', loja ? 'Todas as fotos' : 'Todas as obras');
+          `<button type="button" data-thumb="${j}" aria-label="${esc(a.rotulo || a.nome)}"><img src="${a.thumb || a.img}" alt="" loading="lazy" decoding="async"></button>`).join('');
+        P.thumbs.setAttribute('aria-label', loja ? 'Todas as fotos' : line.id === 'clipping' ? 'Todo o clipping' : 'Todas as obras');
         P.thumbs.dataset.line = line.id;
       }
       $$('button', P.thumbs).forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
@@ -400,11 +411,11 @@
       ['Formato', it.sub ? '' : line.formato],
       ['Valor', it.preco || line.preco, 'is-price'],
     ]);
-    P.wa.hidden = loja; // foto de loja não é produto: sem botão de compra
+    P.wa.hidden = semVenda; // foto de loja e clipping não são produto: sem botão de compra
     P.wa.textContent = line.id === 'arte' ? 'Consultar pelo WhatsApp ↗' : 'Comprar pelo WhatsApp ↗'; // obra é sob consulta
     P.wa.href = wa(line.id === 'arte' ? `Olá, Coven! Tenho interesse na obra ${it.nome}.` : `Olá, Coven! Quero comprar ${line.titulo}: ${it.nome}.`);
     P.ds.hidden = true;
-    P.fine.textContent = loja ? ''
+    P.fine.textContent = semVenda ? ''
       : line.id === 'arte' ? 'Obras de Dspallanzani Fine Art. Diversos tamanhos, envio para todo o mundo.'
       : 'Produção artesanal, sob encomenda ou em pequenos lotes limitados. Consulte a disponibilidade ou faça sua reserva.';
   }
@@ -815,7 +826,7 @@
   /* ------------------------------------------------------------ revelação */
   if ('IntersectionObserver' in window && !reduce) {
     const els = $$('.sec-head, .sobre-col > *, .frag-bar, .discovery, .apo-line, ' +
-      '.ritual-grid, .ritual-imgs, .blessing, .jgrid--arte, .loja, .vendas-lead, .vendas-text, .contact, .foot-big, .foot-contact');
+      '.ritual-grid, .ritual-imgs, .blessing, .jgrid--arte, .clipping, .loja, .vendas-lead, .vendas-text, .contact, .foot-big, .foot-contact');
     els.forEach(el => el.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
