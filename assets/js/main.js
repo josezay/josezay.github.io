@@ -3,6 +3,14 @@
   'use strict';
   const C = window.COVEN;
   if (!C) return;
+  // caminhos do data.js ("assets/img/…") passam a valer a partir da raiz: cada página fica numa pasta (/perfumaria/matinta/)
+  (function raiz(o) {
+    for (const k in o) {
+      const v = o[k];
+      if (typeof v === 'string' && v.startsWith('assets/')) o[k] = '/' + v;
+      else if (v && typeof v === 'object') raiz(v);
+    }
+  })(C);
 
   const F = C.fragrancias;
   const $ = (s, el = document) => el.querySelector(s);
@@ -10,6 +18,11 @@
   const pad = n => String(n).padStart(2, '0');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wa = msg => 'https://wa.me/5511913213269?text=' + encodeURIComponent(msg);
+  // endereço e título de perfumes e linhas do apothecary: os mesmos que tools/gerar-paginas.mjs escreve nas páginas
+  const fragPath = slug => `/perfumaria/${slug}/`;
+  const linhaPath = id => (id === 'all' ? '/apothecary/' : `/apothecary/${id}/`);
+  const fragTitle = f => `Perfume ${f.nome} — Coven 1692`;
+  const linhaTitle = l => `${l.titulo} — Apothecary — Coven 1692`;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sEl = $('#busca'); // camada da busca (a lógica fica mais abaixo)
@@ -60,17 +73,19 @@
   const grid = $('#grid');
   const tipoCurto = f => f.colab || (f.tipo === 'criacao' ? 'Criação' : 'Releitura');
 
-  idx.innerHTML = F.map(f => `<li><button class="nm${f.esgotado ? ' is-out' : ''}" type="button" data-slug="${f.slug}"` +
+  // nomes e cartões são links para a página do perfume (o Google segue os links); o clique abre o painel sem recarregar
+  idx.innerHTML = F.map(f => `<li><a class="nm${f.esgotado ? ' is-out' : ''}" href="${fragPath(f.slug)}" data-slug="${f.slug}"` +
     ` aria-label="${esc(f.nome)}${f.esgotado ? ', esgotado' : ''}"><span class="nm-t">${esc(f.nome)}</span><sup aria-hidden="true">${pad(f.n)}</sup>` +
-    `${f.n < F.length ? '<span class="sep" aria-hidden="true">/</span>' : ''}</button></li>`).join(' ');
+    `${f.n < F.length ? '<span class="sep" aria-hidden="true">/</span>' : ''}</a></li>`).join(' ');
 
-  grid.innerHTML = F.map(f => `<li data-slug="${f.slug}"><button class="card" type="button" data-slug="${f.slug}">` +
+  // o mesmo cartão é escrito na página /perfumaria/ por tools/gerar-paginas.mjs (card): mudou aqui, mude lá
+  grid.innerHTML = F.map(f => `<li data-slug="${f.slug}"><a class="card" href="${fragPath(f.slug)}" data-slug="${f.slug}">` +
     `<span class="card-img"><img src="${f.thumb}" alt="" loading="lazy" decoding="async"></span>` +
     `<span class="card-n">Nº ${pad(f.n)}${f.esgotado ? ' · Esgotado' : ''}${f.video ? ' · ▶ Filme' : ''}</span>` +
     `<span class="card-t">${esc(f.nome)}</span>` +
     `<span class="card-m">${tipoCurto(f)} · ${f.volume} · ${f.preco}</span>` +
     (f.tipo === 'releitura' && f.inspiracao ? `<span class="card-i">Inspirado em ${esc(f.inspiracao)}</span>` : '') +
-    `</button></li>`).join('');
+    `</a></li>`).join('');
 
   const nmBySlug = Object.fromEntries($$('.nm', idx).map(b => [b.dataset.slug, b]));
   const liBySlug = Object.fromEntries($$('li', grid).map(li => [li.dataset.slug, li]));
@@ -112,8 +127,10 @@
   $$('.views button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
 
   [idx, grid].forEach(el => el.addEventListener('click', e => {
-    const b = e.target.closest('button[data-slug]');
-    if (b) openFrag(b.dataset.slug);
+    const a = e.target.closest('a[data-slug]');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // Ctrl/⌘ ou botão do meio: abre em outra aba
+    e.preventDefault();
+    openFrag(a.dataset.slug);
   }));
 
   // prévia flutuante: o frasco acompanha o cursor sobre os nomes
@@ -196,10 +213,12 @@
     const b = e.target.closest('button[data-f]');
     if (!b) return;
     setLinha(b.dataset.f);
-    // o endereço acompanha o filtro (#ap-sprays), e o menu marca a linha escolhida
-    lastHash = b.dataset.f === 'all' ? '#apothecary' : '#ap-' + b.dataset.f;
-    history.replaceState(null, '', lastHash);
-    markNav(lastHash);
+    // o endereço e o título acompanham o filtro (/apothecary/sprays/), e o menu marca a linha escolhida
+    lastPath = linhaPath(b.dataset.f);
+    history.replaceState(null, '', lastPath);
+    markNav(lastPath);
+    const l = LINHAS.find(x => x.id === b.dataset.f);
+    document.title = pageTitle = l ? linhaTitle(l) : $('#apothecary').dataset.title;
   });
   apoLines.addEventListener('click', e => {
     const b = e.target.closest('.card[data-line]');
@@ -312,7 +331,8 @@
     .map(([dt, dd, cls]) => `<div><dt>${esc(dt)}</dt><dd${cls ? ` class="${cls}"` : ''}>${esc(dd)}</dd></div>`).join('');
 
   function setImage(src, alt) {
-    if (P.img.getAttribute('src') === src) return;
+    // na página de um perfume a foto já vem no HTML, mas ainda sem a proporção (--ar): carrega do mesmo jeito
+    if (P.img.getAttribute('src') === src && P.img.style.getPropertyValue('--ar')) return;
     P.img.classList.add('is-loading');
     const next = new Image();
     next.onload = next.onerror = () => {
@@ -352,6 +372,7 @@
     P.wa.hidden = false;
     setFotos(f);
     setFilm(f);
+    document.title = fragTitle(f);
     P.n.textContent = `Nº ${pad(f.n)} / ${F.length}`;
     P.k.textContent = f.tipo === 'criacao' ? 'Criação Coven 1692' : 'Releitura';
     P.title.textContent = f.nome;
@@ -455,7 +476,9 @@
     document.body.classList.toggle('is-locked', !sEl.hidden);
     PV.pause();
     closeTimer = setTimeout(() => { panel.hidden = true; }, reduce ? 0 : 400);
-    if (location.hash.startsWith('#frasco/')) history.replaceState(null, '', lastHash || '#' + page);
+    // fechou o perfume: o endereço e o título voltam aos da página que estava por baixo
+    if (isFragPath(location.pathname)) history.replaceState(null, '', lastPath);
+    document.title = pageTitle;
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
 
@@ -466,8 +489,8 @@
     ctx = { type: 'frag', list, i };
     render();
     show();
-    const h = '#frasco/' + slug;
-    if (location.hash !== h) history.replaceState(null, '', h);
+    const p = fragPath(slug);
+    if (location.pathname !== p) history.replaceState(null, '', p);
   }
 
   function openItem(list, i, line) {
@@ -480,7 +503,7 @@
     if (!ctx) return;
     ctx.i = (ctx.i + d + ctx.list.length) % ctx.list.length;
     render();
-    if (ctx.type === 'frag') history.replaceState(null, '', '#frasco/' + ctx.list[ctx.i].slug);
+    if (ctx.type === 'frag') history.replaceState(null, '', fragPath(ctx.list[ctx.i].slug));
   }
 
   $('[data-close]', panel).addEventListener('click', hide);
@@ -744,59 +767,87 @@
   });
 
   /* ------------------------------------------------------------ páginas */
-  // cada <section> de <main> é uma página; o endereço (#lojas, #fragrancias, #ap-sprays, #frasco/matinta) decide qual aparece
+  // cada <section> de <main> é uma página com endereço próprio, que o Google indexa: / (capa), /quem-somos/, /lojas/,
+  // /perfumaria/, /perfumaria/matinta/ (painel do perfume), /apothecary/, /apothecary/sprays/ (uma linha), /hoodoo/…
+  // Cada endereço tem uma pasta com index.html (tools/gerar-paginas.mjs); aqui a troca de página acontece sem recarregar.
   const PAGES = $$('main > section[id]');
   const pageIds = new Set(PAGES.map(sec => sec.id));
   const HOME = PAGES[0].id; // a capa
+  const pagePath = id => (id === HOME ? '/' : id === 'fragrancias' ? '/perfumaria/' : `/${id}/`);
+  const isFragPath = p => /^\/perfumaria\/[^/]+\/$/.test(p);
   const navLinks = $$('.nav a, .m-link');
-  const baseTitle = document.title;
   let page = null;
-  let lastHash = ''; // endereço da página (ou do filtro) por baixo do painel do perfume, para onde se volta ao fechá-lo
-  const markNav = h => navLinks.forEach(a => {
-    if (a.getAttribute('href') === h) a.setAttribute('aria-current', 'page');
+  let lastPath = '/'; // endereço da página (ou da linha do apothecary) por baixo do painel do perfume: volta-se a ele ao fechá-lo
+  let pageTitle = document.title;
+  const markNav = p => navLinks.forEach(a => {
+    if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
 
-  function showPage(id, current, userNav) {
+  // title: o da linha do apothecary; sem ele, vale o data-title da seção
+  function showPage(id, current, userNav, title) {
     const changed = page !== id;
     if (changed) {
       PAGES.forEach(sec => { sec.hidden = sec.id !== id; });
       page = id;
-      const label = $(`#${id} .sec-k span:last-child`); // "Lojas físicas", "Perfumaria"…; a capa não tem
-      document.title = label ? `${label.textContent.trim()} — Coven 1692` : baseTitle;
     }
-    lastHash = '#' + (current || id);
-    markNav(lastHash);
+    document.title = pageTitle = title || $('#' + id).dataset.title;
+    lastPath = current || pagePath(id);
+    markNav(lastPath);
     if (changed && userNav) $('#conteudo').focus({ preventScroll: true }); // o leitor de tela começa na página nova
     return changed;
   }
 
-  function route(userNav) {
-    const h = decodeURIComponent(location.hash.slice(1));
-    const m = h.match(/^frasco\/([\w-]+)/);
-    if (m) {
-      showPage('fragrancias', '', userNav);
-      openFrag(m[1]);
-      return;
-    }
-    if (!panel.hidden) hide();
-    if (h.startsWith('ap-') && setLinha(h.slice(3))) {
-      const changed = showPage('apothecary', h, userNav);
-      scrollTo({ top: 0, behavior: changed || reduce ? 'instant' : 'smooth' });
-      return;
-    }
-    if (!pageIds.has(h) && page) return; // âncora desconhecida: fica onde está
-    if (h === 'apothecary') setLinha('all');
-    if (showPage(pageIds.has(h) ? h : HOME, '', userNav)) scrollTo({ top: 0, behavior: 'instant' });
+  // endereço → { id, frag, linha }; null quando não é um endereço do site
+  function parse(path) {
+    const seg = path.replace(/index\.html$/, '').split('/').filter(Boolean)
+      .map(s => { try { return decodeURIComponent(s); } catch { return s; } });
+    const [a, b, extra] = seg;
+    if (!a) return { id: HOME };
+    if (extra) return null;
+    if (a === 'perfumaria') return !b ? { id: 'fragrancias' } : F.some(f => f.slug === b) ? { id: 'fragrancias', frag: b } : null;
+    if (a === 'apothecary') return !b ? { id: 'apothecary', linha: 'all' } : LINHAS.some(l => l.id === b) ? { id: 'apothecary', linha: b } : null;
+    return !b && pageIds.has(a) && a !== HOME && a !== 'fragrancias' ? { id: a } : null;
   }
-  addEventListener('hashchange', () => route(true));
+  // endereços antigos com # (#lojas, #frasco/matinta, #ap-sprays) continuam valendo: viram o endereço novo
+  function fromHash(h) {
+    const m = h.match(/^frasco\/([\w-]+)/);
+    if (m) return fragPath(m[1]);
+    if (h.startsWith('ap-')) return linhaPath(h.slice(3));
+    return pageIds.has(h) ? pagePath(h) : null;
+  }
+
+  function route(userNav) {
+    const old = location.hash.length > 1 && fromHash(decodeURIComponent(location.hash.slice(1)));
+    if (old) history.replaceState(null, '', old);
+    const r = parse(location.pathname) || { id: HOME }; // endereço desconhecido (só fora do Cloudflare, que responde com o 404.html): a capa
+    if (r.frag) {
+      showPage('fragrancias', '', userNav);
+      openFrag(r.frag);
+    } else {
+      if (!panel.hidden) hide();
+      if (r.linha) {
+        setLinha(r.linha);
+        const l = LINHAS.find(x => x.id === r.linha);
+        const changed = showPage('apothecary', linhaPath(r.linha), userNav, l && linhaTitle(l));
+        scrollTo({ top: 0, behavior: changed || reduce ? 'instant' : 'smooth' });
+      } else if (showPage(r.id, '', userNav)) scrollTo({ top: 0, behavior: 'instant' });
+    }
+    dispatchEvent(new Event('coven:page')); // os véus do cabeçalho conferem o fundo da página nova
+  }
+  addEventListener('popstate', () => route(true));
+  addEventListener('hashchange', () => route(true)); // alguém abriu um endereço antigo com #
+  // links internos trocam de página sem recarregar (Ctrl/⌘ ou botão do meio abrem em outra aba);
   // clicar de novo no link da página atual volta ao topo dela
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || a.getAttribute('href') !== location.hash) return;
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href);
+    if (u.origin !== location.origin || !parse(u.pathname)) return;
     e.preventDefault();
-    if (a.getAttribute('href').startsWith('#ap-')) route(true);
-    else scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+    if (u.pathname === location.pathname) scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+    else { history.pushState(null, '', u.pathname); route(true); }
   });
   // pular para o conteúdo: foco no <main>, sem mudar de página
   $('.skip').addEventListener('click', e => { e.preventDefault(); $('#conteudo').focus(); });
@@ -825,7 +876,7 @@
   new ResizeObserver(fitVeil).observe(navEl); // a largura muda quando a fonte carrega e ao marcar a página atual
   addEventListener('scroll', paintVeils, { passive: true });
   addEventListener('resize', paintVeils);
-  addEventListener('hashchange', paintVeils);
+  addEventListener('coven:page', paintVeils);
   fitVeil();
   paintVeils();
   void navVeil.offsetWidth; // fixa a medida inicial antes de ligar a transição: os véus não "crescem" ao abrir a página

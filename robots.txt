@@ -1,0 +1,5 @@
+# gerado por tools/gerar-paginas.mjs
+User-agent: *
+Allow: /
+
+Sitemap: https://www.thecoven1692.com/sitemap.xml

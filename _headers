@@ -1,0 +1,7 @@
+# Cabeçalhos HTTP do Cloudflare Pages.
+# Os endereços provisórios do Cloudflare (*.pages.dev e as prévias) ficam fora do Google: só https://www.thecoven1692.com é indexado.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

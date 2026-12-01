@@ -1,0 +1,454 @@
+{
+ "/": {
+  "h": "a54f3453267137d9",
+  "d": "2026-12-01"
+ },
+ "/quem-somos/": {
+  "h": "5650a265e25ba314",
+  "d": "2026-12-01"
+ },
+ "/lojas/": {
+  "h": "7407cbb9b47103be",
+  "d": "2026-12-01"
+ },
+ "/vendas-online/": {
+  "h": "d8041f5e1a27d3fa",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/": {
+  "h": "354d669f050b43a9",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/666/": {
+  "h": "4834a93be8cb14a3",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/agnus-dei/": {
+  "h": "7530da69d7cee873",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/alice-in-wonderland/": {
+  "h": "87a9d5ed457271d0",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/amor-vincit-omnia/": {
+  "h": "a5b7fa94b61652f9",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/anima-sola/": {
+  "h": "12d2b5038b9d36ad",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/aqua-tofana/": {
+  "h": "574e329952380f87",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/aquelarre/": {
+  "h": "a5d7cb9bc77bf76d",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/aradia/": {
+  "h": "369a0d75d5ba58e9",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/asmodeus/": {
+  "h": "4e04a5de6b7c1120",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/babalon/": {
+  "h": "7fff586e18d8293e",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/baphomet/": {
+  "h": "ce056c605fb070c0",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/baron-samedi/": {
+  "h": "40658b7b781b10b4",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/bastet/": {
+  "h": "0997b48bf608ad8b",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/baudelaire/": {
+  "h": "1b0f495780d8a189",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/black-magic/": {
+  "h": "74d359da9b96e249",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/black-mamba/": {
+  "h": "7509a2731bdf0d25",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/black-swan/": {
+  "h": "1d1126672e809115",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/black-widow/": {
+  "h": "d8b0a4a8b121ff58",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/blood-mary/": {
+  "h": "2d909f3ce0f6d9dd",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/cabinet-of-curiosities/": {
+  "h": "9616e8ff4f28726f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/carmilla/": {
+  "h": "5c1ccc8617cb52e6",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/cerberus/": {
+  "h": "4990550a3c92bd8b",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/claire-de-lune/": {
+  "h": "3f65e28223a18e1f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/cleopatra/": {
+  "h": "c0a1e53002ede1e2",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/coffin/": {
+  "h": "5ca52a23681bb941",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/constantine/": {
+  "h": "748be779e52d903c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/cotton-candy/": {
+  "h": "b75c745c6b76e33e",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/devilish/": {
+  "h": "a0e69dfa6ddae12d",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/dorian-gray/": {
+  "h": "af571d7fe03ff40c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/draconis-fabula/": {
+  "h": "8d4394d9f700a4dc",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/drakulya/": {
+  "h": "dc33365099fd5d44",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/elsa-mars/": {
+  "h": "f2b72390e5581b01",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fatum/": {
+  "h": "5b66a4e558462136",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fenrir/": {
+  "h": "fac829581fa98382",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fire-queen/": {
+  "h": "8aa1d0c8b0e5b404",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fire-walk-with-me/": {
+  "h": "786fe0723fbb77d0",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fireflies/": {
+  "h": "93eb5d738f6d02f5",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/fortune-teller/": {
+  "h": "f8f37d2acbdc0b15",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/ghost-whisperer/": {
+  "h": "3174100c3a96a1a4",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/grimoire/": {
+  "h": "905634dada756e2c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/hecate/": {
+  "h": "73ae61d959f774bc",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/holy-grail/": {
+  "h": "25e2a34805de43a6",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/infernal-blossom/": {
+  "h": "bbf774655d5772dc",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/ixchel/": {
+  "h": "533ba59665b30f4d",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/jezebel/": {
+  "h": "a4944efc2a74a5f5",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/kali-ma/": {
+  "h": "96f96cb81028521b",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/king-paimon/": {
+  "h": "e84f1877493b9bcf",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/kirin/": {
+  "h": "3edb7d853bf7084e",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/kraken/": {
+  "h": "be1df4be2348054b",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/la-casati/": {
+  "h": "20b7bb82546463b2",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/lasher/": {
+  "h": "204d534ed11e9741",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/lilith/": {
+  "h": "bc6d2d30cc137a6f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/lioncourt/": {
+  "h": "0c2774742d63a177",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/loch-ness/": {
+  "h": "450aeb7da55f4db2",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/lord-shiva/": {
+  "h": "9677ea6cf63c386c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/lucifer/": {
+  "h": "5daeb74af2980b16",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/maria-callas/": {
+  "h": "08cff5148073b531",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/marie-laveau/": {
+  "h": "de9a9691c1372a83",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/matinta/": {
+  "h": "5e37cdbd2cd2ab5d",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/mayfair/": {
+  "h": "f25c1f42be2d21cc",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/mea-culpa/": {
+  "h": "d48f6878afb64679",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/medusa/": {
+  "h": "984048b8bc9f2ea5",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/midsommar/": {
+  "h": "dbfc9ddd8946f03f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/minotaur/": {
+  "h": "4fb6c4b8f595165a",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/moonflower/": {
+  "h": "87963095b84e8dcc",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/muse-calliope/": {
+  "h": "b75e8fbb2c96ea89",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/nefertiti/": {
+  "h": "066d52c5af1d616f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/nemesis/": {
+  "h": "0a98a16ddb1bb1c1",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/nevermore/": {
+  "h": "2ab6196ba6c2cc3b",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/new-orleans/": {
+  "h": "aede83b99f759864",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/nosferatu/": {
+  "h": "878d96c634a206b0",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/olympus/": {
+  "h": "63f48e8c244ba072",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/once-upon-a-time/": {
+  "h": "04e1c6dc37910100",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/ouija-board/": {
+  "h": "a24d95f309ab4adf",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/paganini/": {
+  "h": "f76b33045821e3ee",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/peculiar/": {
+  "h": "6192f7d0fe5f2c5a",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/pipistrello/": {
+  "h": "6c6a61de595b6030",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/pixie-dust/": {
+  "h": "a890709df5853654",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/poseidon/": {
+  "h": "2cc79649efc63d8c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/queen-of-hearts/": {
+  "h": "74622284cc3a215f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/rhiannon/": {
+  "h": "a1b277e9dfbfc23f",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/salem-1692/": {
+  "h": "67f2fd8d8d6ee1fd",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/samhain/": {
+  "h": "c2c5fa60534e5ed7",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/santa-muerte/": {
+  "h": "8f9c05cd275bdab4",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/sinner/": {
+  "h": "71fc1e4042d8ee65",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/siren/": {
+  "h": "8e4cdfe2cc6a8deb",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/solsticium/": {
+  "h": "6cf311357e3a65bb",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/stregheria/": {
+  "h": "e02ab2005c7d5a1c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/strigoi/": {
+  "h": "638c4668eaf49d0d",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/sweet-evil/": {
+  "h": "4aea54521395deeb",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/tenebris/": {
+  "h": "b759ab4f1f57431a",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/the-lost-unicorn/": {
+  "h": "626836c5c7e23396",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/the-seven-wonders/": {
+  "h": "1fe7cea44b07add6",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/tooth-fairy/": {
+  "h": "82d7772e9c348df7",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/valhalla/": {
+  "h": "3d41de1d89cffc5e",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/vanessa-ives/": {
+  "h": "08142613db90684c",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/vixen/": {
+  "h": "8eb76adee9087f74",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/walpurgis-night/": {
+  "h": "5782e5f5156ea0ba",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/wendigo/": {
+  "h": "4cb38486ec58b8a9",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/werewolf/": {
+  "h": "71d4588733712bda",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/witch/": {
+  "h": "e3ed9e1a1b7de424",
+  "d": "2026-12-01"
+ },
+ "/perfumaria/wuthering-heights/": {
+  "h": "7d5577ff8abeaebe",
+  "d": "2026-12-01"
+ },
+ "/apothecary/": {
+  "h": "660fc3908df8f971",
+  "d": "2026-12-01"
+ },
+ "/apothecary/body-splash/": {
+  "h": "e52d7ccd043891b4",
+  "d": "2026-12-01"
+ },
+ "/apothecary/home-spray/": {
+  "h": "325f7016fc90a507",
+  "d": "2026-12-01"
+ },
+ "/apothecary/sprays/": {
+  "h": "581de65c9ae1e6b4",
+  "d": "2026-12-01"
+ },
+ "/hoodoo/": {
+  "h": "61d45853e08b565a",
+  "d": "2026-12-01"
+ },
+ "/fine-art/": {
+  "h": "e2266e007a1be562",
+  "d": "2026-12-01"
+ }
+}
