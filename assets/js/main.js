@@ -562,7 +562,7 @@
   const menu = $('#menu');
   const setMenu = open => {
     mbtn.setAttribute('aria-expanded', String(open));
-    mbtn.textContent = open ? 'Fechar' : 'Índice';
+    mbtn.querySelector('.menu-lbl').textContent = open ? 'Fechar' : 'Menu';
     menu.hidden = !open;
     document.body.classList.toggle('is-locked', open);
   };

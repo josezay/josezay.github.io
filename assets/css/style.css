@@ -171,11 +171,22 @@ body.is-locked .veil { display: none; } /* Índice, busca ou perfume abertos: n�
 .menu-foot { display: flex; gap: 24px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .menu-foot a { text-decoration: none; }
 
-/* dez itens no menu: só cabem a partir de 1280px; abaixo disso vão para o Índice em tela cheia */
+/* dez itens no menu: só cabem a partir de 1280px; abaixo disso vão para o Menu em tela cheia */
 @media (max-width: 1279px) {
   .nav, .veil--nav { display: none; }
-  .menu-btn { display: block; }
+  .menu-btn { display: flex; align-items: center; gap: 10px; }
 }
+/* os três risquinhos; com o menu aberto, viram um X */
+.menu-ico { position: relative; width: 18px; height: 11px; flex: none; }
+.menu-ico::before, .menu-ico::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  background: currentColor;
+  transition: transform .35s var(--ease), top .35s var(--ease), box-shadow .2s;
+}
+.menu-ico::before { top: 0; box-shadow: 0 5px 0 currentColor; }
+.menu-ico::after { top: 10px; }
+.menu-btn[aria-expanded="true"] .menu-ico::before { top: 5px; box-shadow: none; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-ico::after { top: 5px; transform: rotate(-45deg); }
 
 /* ==========================================================================
    Seções — estrutura comum
