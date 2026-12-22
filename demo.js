@@ -31,7 +31,7 @@
     if (a && /^\/(central|carrinho)/.test(a.getAttribute('href')) && !a.closest('.b-casa__carrinho') && !a.matches('.b-casa__carrinho')) { para(e); avisa('Demonstra\u00e7\u00e3o: esta tela \u00e9 da Tray e abre quando o tema estiver na loja.'); }
   }, true);
 
-  // busca: a pagina traz todos os produtos e mostra so os que combinam (ja, antes de baya.js desenhar o fio)
+  // busca: a pagina traz todos os produtos e mostra so os que combinam
   function chao(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   (function () {
     if (!/^\/busca\/?$/.test(location.pathname)) return;
