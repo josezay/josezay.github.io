@@ -167,7 +167,7 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-abertura__apoio { grid-column: 9 / -1; grid-row: 1; align-self: end; display: grid; justify-items: start; gap: 22px; padding-right: var(--b-margem); }
 .b-abertura__apoio p { max-width: 20em; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .b-abertura__foto { grid-column: 2 / -1; grid-row: 2; margin-top: clamp(24px, 4.4vh, 46px); }
-.b-abertura__foto img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.b-abertura__foto { --formato: 2 / 1; }
 
 /* --------------------------------------------------------------------------
    Exposição
@@ -312,6 +312,57 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-sobre__pecas { padding: var(--b-respiro) var(--b-margem) 0; }
 
 /* --------------------------------------------------------------------------
+   Carrossel (abertura da home e página do produto)
+   A foto que entra passa por cima da anterior e deixa à vista uma lasca do que ficou embaixo.
+   É a rolagem do próprio navegador: desliza com o dedo, e no computador troca no clique ou nas miniaturas. Nunca anda sozinho.
+   -------------------------------------------------------------------------- */
+:where(.b-carrossel) { --formato: 4 / 5; }
+.b-carrossel { --lasca: clamp(5px, .6vw, 9px); position: relative; container-type: inline-size; }
+.b-carrossel__trilho { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.b-carrossel__trilho::-webkit-scrollbar { display: none; }
+.b-carrossel__trilho:focus-visible { outline-offset: -5px !important; }
+.b-carrossel__fita { position: relative; display: flex; width: calc(var(--n) * 100%); }
+.b-carrossel__parada { position: absolute; top: 0; bottom: 0; left: calc(var(--i) / var(--n) * 100%); width: calc(100% / var(--n)); scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+.b-quadro { position: sticky; --recuo: calc(min(var(--i), 1) * var(--lasca)); left: var(--recuo); flex: none; box-sizing: border-box; width: calc(100% / var(--n) - var(--recuo)); height: calc(100cqw / (var(--formato))); margin-left: var(--recuo) !important; overflow: hidden; background: var(--b-parede); }
+.b-quadro img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.b-quadro--par { display: grid; grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: var(--lasca); }
+@media (hover: hover) {
+  .is-carrossel .b-carrossel__trilho { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M17 26h18M28.5 19.5L35 26l-6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, e-resize; }
+  .is-carrossel .b-carrossel__trilho.is-volta { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M35 26H17M23.5 19.5L17 26l6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, w-resize; }
+}
+.b-minis { position: absolute; top: clamp(8px, 1.1vw, 16px); right: clamp(8px, 1.1vw, 16px); display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
+.b-app .b-mini { display: block; width: auto; min-width: 0; height: auto; margin: 0; padding: 3px; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: pointer; }
+.b-mini__foto { display: grid; place-items: center; width: 26px; height: 26px; overflow: hidden; background: var(--b-papel); color: var(--b-bordo); opacity: .72; transition: opacity .3s; }
+.b-mini__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.b-mini__foto svg { width: 16px; height: 16px; }
+.b-mini__foto--cor { background: var(--chao); color: var(--tinta); }
+.b-mini:hover .b-mini__foto, .b-mini[aria-current] .b-mini__foto { opacity: 1; }
+.b-mini[aria-current] .b-mini__foto { box-shadow: 0 0 0 1.5px var(--b-papel), 0 0 0 2.5px var(--b-bordo); }
+@media (min-width: 1100px) { .b-mini__foto { width: 34px; height: 34px; } .b-mini__foto svg { width: 20px; height: 20px; } }
+
+/* a pirâmide: três andares na cor do rótulo, do mais leve ao mais denso */
+.b-quadro--piramide { display: grid; grid-template-rows: auto 1fr; padding: 15cqw 0 0; background: var(--b-papel); color: var(--b-bordo); text-align: center; }
+.b-piramide__familia { font: 300 6cqw/1.1 var(--b-quinn); letter-spacing: -.012em; }
+.b-piramide { position: relative; display: grid; grid-template-rows: 46fr 27fr 27fr; margin-top: 3cqw; }
+.b-piramide::before { content: ''; position: absolute; inset: 0 -12cqw; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(color-mix(in srgb, var(--chao) 20%, var(--b-papel)) 46%, color-mix(in srgb, var(--chao) 32%, var(--b-papel)) 46% 73%, color-mix(in srgb, var(--chao) 46%, var(--b-papel)) 73%); }
+.b-piramide__nivel { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 4cqw; }
+.b-piramide__nivel:first-child { justify-content: flex-end; padding-bottom: 4cqw; }
+.b-piramide__nivel:first-child p { max-width: 9.4em; }
+.b-app .b-piramide__nivel h3 { font: 400 clamp(12px, 2.5cqw, 16px)/1.3 var(--b-sweet); margin-bottom: 1cqw; }
+.b-piramide__nivel p { max-width: 15em; font: 300 clamp(17px, 4.5cqw, 34px)/1.14 var(--b-quinn); text-wrap: balance; }
+
+/* as sensações: o rótulo aberto na página inteira */
+.b-quadro--sensacao { display: flex; flex-direction: column; justify-content: flex-end; padding: 7cqw; background: var(--chao); color: var(--tinta); }
+.b-quadro--sensacao > p { position: relative; }
+.b-sensacao__abre { max-width: 19em; margin-bottom: 5cqw !important; font: 400 clamp(14px, 3cqw, 20px)/1.45 var(--b-sweet); text-wrap: pretty; }
+.b-sensacao__palavras { font: italic 300 13.4cqw/1.02 var(--b-quinn); letter-spacing: -.02em; }
+.b-sensacao__palavras--longas { font-size: 11cqw; }
+.b-sensacao__palavras--frase { font-size: 7.6cqw; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
+.b-sensacao__palavras span { display: block; white-space: nowrap; }
+.b-sensacao__palavras span:nth-child(2) { padding-left: .5em; }
+.b-sensacao__palavras span:nth-child(3) { padding-left: 1em; }
+
+/* --------------------------------------------------------------------------
    Produto
    -------------------------------------------------------------------------- */
 .b-produto { --lom: clamp(84px, 8.6vw, 136px); display: grid; grid-template-columns: var(--lom) minmax(0, 1.28fr) minmax(320px, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: 'lom capa ficha' 'lom historia ficha' 'lom fotos ficha'; align-items: start; }
@@ -322,11 +373,6 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-lombada__nome--mini { font-size: calc(var(--lom) * .32); }
 .b-lombada svg { position: relative; width: 34px; height: 34px; flex: none; }
 .b-produto__capa { grid-area: capa; }
-.b-produto__capa img, .b-produto__fotos img { display: block; width: 100%; height: auto; }
-.b-produto__capa img { aspect-ratio: auto 4 / 5; }
-.b-produto__fotos { grid-area: fotos; display: grid; gap: clamp(26px, 6vh, 64px); }
-.b-produto__fotos img:nth-child(odd) { width: 78%; margin-left: 22%; }
-.b-produto__fotos img:nth-child(even) { width: 88%; }
 .b-produto__historia { grid-area: historia; padding: clamp(40px, 8vh, 90px) clamp(20px, 3.4vw, 60px); font-size: 17px; line-height: 1.7; }
 .b-produto__historia:empty { display: none; }
 .b-produto__historia p { max-width: var(--b-leitura); margin: 0 0 1.1em; }
@@ -546,7 +592,7 @@ html:has(.b-recaptcha) .grecaptcha-badge { visibility: hidden; }
   .b-app .b-abertura__titulo { grid-column: 1 / -1; font-size: clamp(44px, 13.4vw, 80px); }
   .b-abertura__titulo em { padding-left: .5em; }
   .b-abertura__foto { grid-column: 1 / -1; margin-top: 24px; }
-  .b-abertura__foto img { aspect-ratio: 1 / 1; }
+  .b-abertura__foto { --formato: 1 / 1; }
   .b-abertura__apoio { grid-column: 1 / -1; grid-row: 3; gap: 18px; padding: 22px 20px 0 0; }
   .b-abertura .b-botao { font-size: 16px; gap: 12px; padding: 10px 24px; }
   .b-abertura__apoio p { font-size: 17px; }

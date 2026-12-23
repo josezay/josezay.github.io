@@ -64,7 +64,8 @@
 
   /* ---------------- as notas da descricao ----------------
      Le "Notas de saida: ...", "Notas de coracao: ...", "Notas de fundo: ..." (ou Topo/Coracao/Base) e
-     "Familia olfativa: ..." do texto cadastrado e separa os tres tempos. */
+     "Familia olfativa: ..." do texto cadastrado e separa os tres tempos. Tambem le as sensacoes, numa linha
+     "Sensacoes: ..." (ou Emocao, Memoria) ou no meio do texto, como em "Aerun traduz tres sensacoes: ...". */
   function limpa(s) { return String(s || '').replace(/^[^0-9A-Za-z\u00c0-\u024f]+/, '').replace(/\s+/g, ' ').trim(); }
   function base(s) { return limpa(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function historia() {
@@ -77,8 +78,8 @@
       capa.parentNode.removeChild(capa);
     });
 
-    var achado = { saida: '', coracao: '', fundo: '', familia: '' }, espera = null;
-    var REGRAS = [['saida', /^(notas? de )?(saida|topo|cabeca)\b/], ['coracao', /^(notas? de )?(coracao|corpo)\b/], ['fundo', /^(notas? de )?(fundo|base)\b/], ['familia', /^familia olfativa( sugerida)?\b/]];
+    var achado = { saida: '', coracao: '', fundo: '', familia: '', sensacao: '' }, espera = null;
+    var REGRAS = [['saida', /^(notas? de )?(saida|topo|cabeca)\b/], ['coracao', /^(notas? de )?(coracao|corpo)\b/], ['fundo', /^(notas? de )?(fundo|base)\b/], ['familia', /^familia olfativa( sugerida)?\b/], ['sensacao', /^(sensacao|sensacoes|emocao|emocoes|memorias?)\s*:/]];
     function le(linha) { // devolve true quando a linha foi aproveitada
       var txt = limpa(linha.textContent), b = base(txt);
       if (!txt) return false;
@@ -95,7 +96,7 @@
     }
     var blocos = $$('p, li, h2, h3, h4, h5, h6', caixa);
     if (!blocos.length) blocos = [caixa];
-    var temNotas = /(notas? de (sa|co|fu|to)|topo\s*:|base\s*:)/i.test(caixa.textContent);
+    var temNotas = /(notas? de (sa|co|fu|to)|topo\s*:|base\s*:|(sensa\S+|emo\S+|mem\S+)\s*:)/i.test(caixa.textContent);
     if (temNotas) blocos.forEach(function (p) {
       var linhas = [[]];
       Array.prototype.slice.call(p.childNodes).forEach(function (n) { if (n.nodeName === 'BR') linhas.push([]); else linhas[linhas.length - 1].push(n); });
@@ -134,6 +135,77 @@
       $$('.b-tempos__nota p', saida).forEach(function (p, i) { p.textContent = achado[nomes[i][0]]; });
       saida.hidden = false;
     }
+
+    var abre = '';
+    if (!achado.sensacao) $$('p', caixa).some(function (p) {
+      var m = /^(.*?)\s*(?:sensa\u00e7\u00f5es|emo\u00e7\u00f5es|mem\u00f3rias)\s*:\s*([^.:]{4,90})\.?$/i.exec(limpa(p.textContent)); if (!m) return false;
+      achado.sensacao = m[2]; m = /^(.{12,120}?),\s*\S+\s+traduz\b/i.exec(m[1]); if (m) abre = m[1];
+      return true;
+    });
+    quadros(achado, abre);
+  }
+
+  /* ---------------- a piramide e as sensacoes, no carrossel do produto ---------------- */
+  function no(tag, classe, texto) { var n = document.createElement(tag); if (classe) n.className = classe; if (texto) n.textContent = texto; return n; }
+  function quadros(achado, abre) {
+    var fita = $('.b-produto .b-carrossel__fita'); if (!fita) return;
+    if (achado.saida && achado.coracao && achado.fundo) {
+      var q = no('figure', 'b-quadro b-quadro--piramide'), pir = no('div', 'b-piramide');
+      q.setAttribute('data-nome', 'Pir\u00e2mide olfativa');
+      q.appendChild(no('p', 'b-piramide__familia', achado.familia || 'Pir\u00e2mide olfativa'));
+      [['Sa\u00edda', achado.saida], ['Cora\u00e7\u00e3o', achado.coracao], ['Fundo', achado.fundo]].forEach(function (x) {
+        var d = no('div', 'b-piramide__nivel'); d.appendChild(no('h3', '', x[0])); d.appendChild(no('p', '', x[1])); pir.appendChild(d);
+      });
+      q.appendChild(pir); fita.appendChild(q);
+    }
+    if (achado.sensacao) {
+      var s = no('figure', 'b-quadro b-quadro--sensacao'), txt = achado.sensacao.replace(/\.$/, '');
+      var partes = txt.split(/\s*,\s*|\s+e\s+/), maior = Math.max.apply(null, partes.map(function (x) { return x.length; }));
+      var frase = partes.length > 3 || maior > 16, p = no('p', 'b-sensacao__palavras' + (frase ? ' b-sensacao__palavras--frase' : maior > 10 ? ' b-sensacao__palavras--longas' : ''), frase ? txt : '');
+      s.setAttribute('data-nome', 'Sensa\u00e7\u00f5es');
+      var estampa = no('span', 'b-rotulo__estampa'); estampa.setAttribute('aria-hidden', 'true'); s.appendChild(estampa);
+      if (abre) s.appendChild(no('p', 'b-sensacao__abre', abre));
+      if (!frase) partes.forEach(function (x, i) { // "frescor, / liberdade / e aconchego"
+        p.appendChild(no('span', '', (i && i === partes.length - 1 ? 'e ' : '') + x + (i < partes.length - 2 ? ',' : ''))); p.appendChild(document.createTextNode(' '));
+      });
+      s.appendChild(p); fita.appendChild(s);
+    }
+  }
+
+  /* ---------------- carrossel ----------------
+     A rolagem e a do navegador; aqui entram as miniaturas, o clique na foto e as paradas. As paradas sao
+     elementos a parte porque os quadros sao "sticky", e cada navegador mede de um jeito onde um sticky para. */
+  function carrossel(caixa) {
+    var trilho = $('.b-carrossel__trilho', caixa), fita = $('.b-carrossel__fita', caixa), qs = $$('.b-quadro', fita), n = qs.length;
+    if (n < 2) return;
+    var nome = caixa.getAttribute('data-b-carrossel'), minis = no('div', 'b-minis'), alvo = 0, parou;
+    fita.style.setProperty('--n', n); caixa.classList.add('is-carrossel');
+    trilho.tabIndex = 0; trilho.setAttribute('role', 'group'); trilho.setAttribute('aria-label', 'Imagens de ' + nome);
+    minis.setAttribute('role', 'group'); minis.setAttribute('aria-label', 'Escolher imagem');
+    var fotos = qs.filter(function (q) { return $('img', q); }).length;
+    qs.forEach(function (q, i) {
+      q.style.setProperty('--i', i);
+      var parada = no('span', 'b-carrossel__parada'); parada.style.setProperty('--i', i); parada.setAttribute('aria-hidden', 'true'); fita.appendChild(parada);
+      var b = no('button', 'b-mini'), dentro = no('span', 'b-mini__foto'), img = $('img', q); b.type = 'button';
+      b.setAttribute('aria-label', q.getAttribute('data-nome') || 'Foto ' + (i + 1) + ' de ' + fotos);
+      if (img) { var m = no('img'); m.src = img.getAttribute('data-mini') || img.getAttribute('src'); m.alt = ''; m.decoding = 'async'; dentro.appendChild(m); }
+      else if (q.classList.contains('b-quadro--piramide')) dentro.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M10 2.5L18.5 17.5H1.5ZM7.2 7.5h5.6M4.4 12.5h11.2"/></svg>';
+      else { dentro.className += ' b-mini__foto--cor'; var marca = $('.b-lombada svg'); if (marca) dentro.appendChild(marca.cloneNode(true)); }
+      b.appendChild(dentro); b.addEventListener('click', function () { ir(i); }); minis.appendChild(b);
+    });
+    caixa.appendChild(minis);
+    function atual() { return Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)))); }
+    function marcar(i) { $$('.b-mini', minis).forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+    function ir(i) { alvo = i; trilho.scrollTo({ left: i * trilho.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    function volta(e) { var r = trilho.getBoundingClientRect(); return alvo > 0 && e.clientX - r.left < r.width / 3; }
+    trilho.addEventListener('scroll', function () { marcar(atual()); clearTimeout(parou); parou = setTimeout(function () { alvo = atual(); }, 140); }, { passive: true });
+    trilho.addEventListener('click', function (e) { ir(volta(e) ? alvo - 1 : (alvo + 1) % n); });
+    trilho.addEventListener('mousemove', function (e) { trilho.classList.toggle('is-volta', volta(e)); });
+    trilho.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); ir(Math.max(0, Math.min(n - 1, alvo + (e.key === 'ArrowRight' ? 1 : -1))));
+    });
+    marcar(0);
   }
 
   /* ---------------- texto do botao de compra ---------------- */
@@ -152,6 +224,7 @@
 
   function inicio() {
     menu(); historia(); comprar();
+    $$('[data-b-carrossel]').forEach(carrossel);
     $$('[data-b-dunas]').forEach(dunas);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicio); else inicio();
