@@ -196,7 +196,8 @@
     caixa.appendChild(minis);
     function atual() { return Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)))); }
     function marcar(i) { $$('.b-mini', minis).forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
-    function ir(i) { alvo = i; trilho.scrollTo({ left: i * trilho.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    // scroll, e nao scrollTo: a Tray carrega o Prototype.js, que troca o scrollTo dos elementos por outro metodo
+    function ir(i) { alvo = i; trilho.scroll({ left: i * trilho.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     function volta(e) { var r = trilho.getBoundingClientRect(); return alvo > 0 && e.clientX - r.left < r.width / 3; }
     trilho.addEventListener('scroll', function () { marcar(atual()); clearTimeout(parou); parou = setTimeout(function () { alvo = atual(); }, 140); }, { passive: true });
     trilho.addEventListener('click', function (e) { ir(volta(e) ? alvo - 1 : (alvo + 1) % n); });
