@@ -28,13 +28,13 @@
     if (e.target.closest('#button-buy')) { para(e); avisa('Demonstra\u00e7\u00e3o: a compra funciona quando o tema estiver na loja.'); return; }
     if (e.target.closest('.b-avise button')) { para(e); avisa('Demonstra\u00e7\u00e3o: o aviso de estoque funciona quando o tema estiver na loja.'); return; }
     var a = e.target.closest('a[href]');
-    if (a && /^\/(central|carrinho)/.test(a.getAttribute('href')) && !a.closest('.b-casa__carrinho') && !a.matches('.b-casa__carrinho')) { para(e); avisa('Demonstra\u00e7\u00e3o: esta tela \u00e9 da Tray e abre quando o tema estiver na loja.'); }
+    if (a && /^(\/versao-\d+)?\/(central|carrinho)/.test(a.getAttribute('href')) && !a.closest('.b-casa__carrinho') && !a.matches('.b-casa__carrinho')) { para(e); avisa('Demonstra\u00e7\u00e3o: esta tela \u00e9 da Tray e abre quando o tema estiver na loja.'); }
   }, true);
 
   // busca: a pagina traz todos os produtos e mostra so os que combinam
   function chao(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   (function () {
-    if (!/^\/busca\/?$/.test(location.pathname)) return;
+    if (!/^(\/versao-\d+)?\/busca\/?$/.test(location.pathname)) return;
     var termo = (new URLSearchParams(location.search).get('palavra_busca') || '').trim(); if (!termo) return;
     var n = 0, partes = chao(termo).split(/\s+/);
     Array.prototype.forEach.call(document.querySelectorAll('.b-peca'), function (p) {
