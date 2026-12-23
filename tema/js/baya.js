@@ -200,15 +200,16 @@
     });
     caixa.appendChild(minis);
     if (total > n) {
-      var copia = qs[0].cloneNode(true); copia.className += ' b-quadro--volta'; copia.style.setProperty('--i', n); copia.setAttribute('aria-hidden', 'true');
+      var copia = qs[0].cloneNode(true); copia.style.setProperty('--i', n); copia.setAttribute('aria-hidden', 'true');
       $$('img', copia).forEach(function (x) { x.alt = ''; x.removeAttribute('fetchpriority'); });
       fita.appendChild(copia); parada(n);
     }
     function passo() { return fita.getBoundingClientRect().width / total || 1; }
+    function onde(i) { return i * passo() + (i ? 1 : 0); } // o mesmo lugar das paradas, no CSS
     function atual() { return Math.max(0, Math.min(total - 1, Math.round(trilho.scrollLeft / passo()))); }
     function marcar(i) { $$('.b-mini', minis).forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
     // scroll, e nao scrollTo: a Tray carrega o Prototype.js, que troca o scrollTo dos elementos por outro metodo
-    function ir(i) { alvo = Math.max(0, Math.min(total - 1, i)); trilho.scroll({ left: alvo * passo(), behavior: calmo ? 'auto' : 'smooth' }); }
+    function ir(i) { alvo = Math.max(0, Math.min(total - 1, i)); trilho.scroll({ left: onde(alvo), behavior: calmo ? 'auto' : 'smooth' }); }
     function assenta() { alvo = atual(); if (alvo === n && !tocando) { trilho.scrollLeft = 0; alvo = 0; } }
     function volta(e) { var r = trilho.getBoundingClientRect(); return alvo > 0 && e.clientX - r.left < r.width / 3; }
     trilho.addEventListener('scroll', function () {
@@ -228,7 +229,7 @@
     function chega() { cancelAnimationFrame(anda); anda = 0; trilho.scrollLeft = ate; trilho.style.scrollSnapType = ''; assenta(); }
     function larga() { clearTimeout(relogio); relogio = 0; if (anda) chega(); }
     function desliza() {
-      var de = trilho.scrollLeft, t0 = 0; ate = (alvo + 1) * passo(); trilho.style.scrollSnapType = 'none';
+      var de = trilho.scrollLeft, t0 = 0; ate = onde(alvo + 1); trilho.style.scrollSnapType = 'none';
       anda = requestAnimationFrame(function quadro(t) {
         t0 = t0 || t; var x = Math.min(1, (t - t0) / 1300);
         trilho.scrollLeft = de + (ate - de) * (x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2);
