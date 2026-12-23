@@ -174,39 +174,81 @@
 
   /* ---------------- carrossel ----------------
      A rolagem e a do navegador; aqui entram as miniaturas, o clique na foto e as paradas. As paradas sao
-     elementos a parte porque os quadros sao "sticky", e cada navegador mede de um jeito onde um sticky para. */
+     elementos a parte porque os quadros sao "sticky", e cada navegador mede de um jeito onde um sticky para.
+     Com data-b-sozinho="segundos" (abertura da home) as fotos passam sozinhas, em volta continua: uma copia da
+     primeira entra no fim e, com ela no lugar, a rolagem volta ao comeco sem que se veja. */
   function carrossel(caixa) {
     var trilho = $('.b-carrossel__trilho', caixa), fita = $('.b-carrossel__fita', caixa), qs = $$('.b-quadro', fita), n = qs.length;
     if (n < 2) return;
     var nome = caixa.getAttribute('data-b-carrossel'), minis = no('div', 'b-minis'), alvo = 0, parou;
-    fita.style.setProperty('--n', n); caixa.classList.add('is-carrossel');
+    var segundos = +caixa.getAttribute('data-b-sozinho') || 0, total = segundos ? n + 1 : n, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anda = 0, ate = 0, relogio, tocando = false, tocou = 0;
+    function parada(i) { var x = no('span', 'b-carrossel__parada'); x.style.setProperty('--i', i); x.setAttribute('aria-hidden', 'true'); fita.appendChild(x); }
+    fita.style.setProperty('--n', total); caixa.classList.add('is-carrossel');
     trilho.tabIndex = 0; trilho.setAttribute('role', 'group'); trilho.setAttribute('aria-label', 'Imagens de ' + nome);
     minis.setAttribute('role', 'group'); minis.setAttribute('aria-label', 'Escolher imagem');
     var fotos = qs.filter(function (q) { return $('img', q); }).length;
     qs.forEach(function (q, i) {
       q.style.setProperty('--i', i);
-      var parada = no('span', 'b-carrossel__parada'); parada.style.setProperty('--i', i); parada.setAttribute('aria-hidden', 'true'); fita.appendChild(parada);
+      parada(i);
       var b = no('button', 'b-mini'), dentro = no('span', 'b-mini__foto'), img = $('img', q); b.type = 'button';
       b.setAttribute('aria-label', q.getAttribute('data-nome') || 'Foto ' + (i + 1) + ' de ' + fotos);
       if (img) { var m = no('img'); m.src = img.getAttribute('data-mini') || img.getAttribute('src'); m.alt = ''; m.decoding = 'async'; dentro.appendChild(m); }
       else if (q.classList.contains('b-quadro--piramide')) dentro.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M10 2.5L18.5 17.5H1.5ZM7.2 7.5h5.6M4.4 12.5h11.2"/></svg>';
       else { dentro.className += ' b-mini__foto--cor'; var marca = $('.b-lombada svg'); if (marca) dentro.appendChild(marca.cloneNode(true)); }
-      b.appendChild(dentro); b.addEventListener('click', function () { ir(i); }); minis.appendChild(b);
+      b.appendChild(dentro); b.addEventListener('click', function () { larga(); ir(i); }); minis.appendChild(b);
     });
     caixa.appendChild(minis);
-    function atual() { return Math.max(0, Math.min(n - 1, Math.round(trilho.scrollLeft / (trilho.clientWidth || 1)))); }
+    if (total > n) {
+      var copia = qs[0].cloneNode(true); copia.className += ' b-quadro--volta'; copia.style.setProperty('--i', n); copia.setAttribute('aria-hidden', 'true');
+      $$('img', copia).forEach(function (x) { x.alt = ''; x.removeAttribute('fetchpriority'); });
+      fita.appendChild(copia); parada(n);
+    }
+    function passo() { return fita.getBoundingClientRect().width / total || 1; }
+    function atual() { return Math.max(0, Math.min(total - 1, Math.round(trilho.scrollLeft / passo()))); }
     function marcar(i) { $$('.b-mini', minis).forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
     // scroll, e nao scrollTo: a Tray carrega o Prototype.js, que troca o scrollTo dos elementos por outro metodo
-    function ir(i) { alvo = i; trilho.scroll({ left: i * trilho.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    function ir(i) { alvo = Math.max(0, Math.min(total - 1, i)); trilho.scroll({ left: alvo * passo(), behavior: calmo ? 'auto' : 'smooth' }); }
+    function assenta() { alvo = atual(); if (alvo === n && !tocando) { trilho.scrollLeft = 0; alvo = 0; } }
     function volta(e) { var r = trilho.getBoundingClientRect(); return alvo > 0 && e.clientX - r.left < r.width / 3; }
-    trilho.addEventListener('scroll', function () { marcar(atual()); clearTimeout(parou); parou = setTimeout(function () { alvo = atual(); }, 140); }, { passive: true });
-    trilho.addEventListener('click', function (e) { ir(volta(e) ? alvo - 1 : (alvo + 1) % n); });
+    trilho.addEventListener('scroll', function () {
+      marcar(atual() % n); clearTimeout(parou);
+      if (tocando && Math.abs(trilho.scrollLeft - tocou) > 12) larga();
+      if (!anda) parou = setTimeout(assenta, 140);
+    }, { passive: true });
+    trilho.addEventListener('click', function (e) { larga(); ir(volta(e) ? alvo - 1 : (alvo + 1) % total); });
     trilho.addEventListener('mousemove', function (e) { trilho.classList.toggle('is-volta', volta(e)); });
     trilho.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); ir(Math.max(0, Math.min(n - 1, alvo + (e.key === 'ArrowRight' ? 1 : -1))));
+      e.preventDefault(); larga(); ir(alvo + (e.key === 'ArrowRight' ? 1 : -1));
     });
     marcar(0);
+
+    /* sozinho: devagar, so com a foto a vista, e ate a pessoa escolher uma foto; dai em diante quem manda e ela */
+    function chega() { cancelAnimationFrame(anda); anda = 0; trilho.scrollLeft = ate; trilho.style.scrollSnapType = ''; assenta(); }
+    function larga() { clearTimeout(relogio); relogio = 0; if (anda) chega(); }
+    function desliza() {
+      var de = trilho.scrollLeft, t0 = 0; ate = (alvo + 1) * passo(); trilho.style.scrollSnapType = 'none';
+      anda = requestAnimationFrame(function quadro(t) {
+        t0 = t0 || t; var x = Math.min(1, (t - t0) / 1300);
+        trilho.scrollLeft = de + (ate - de) * (x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2);
+        if (x < 1) anda = requestAnimationFrame(quadro); else chega();
+      });
+    }
+    if (!segundos || calmo) return;
+    var aVista = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { aVista = v[v.length - 1].isIntersecting; }, { threshold: .3 }).observe(caixa);
+    trilho.addEventListener('touchstart', function () { if (anda) chega(); tocando = true; tocou = trilho.scrollLeft; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (x) {
+      trilho.addEventListener(x, function () { tocando = false; clearTimeout(parou); parou = setTimeout(assenta, 140); }, { passive: true });
+    });
+    trilho.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) larga(); }, { passive: true });
+    (function agenda() {
+      relogio = setTimeout(function () {
+        if (aVista && !document.hidden && !tocando && !anda && !caixa.contains(document.activeElement)) desliza();
+        agenda();
+      }, segundos * 1000);
+    })();
   }
 
   /* ---------------- texto do botao de compra ---------------- */

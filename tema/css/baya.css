@@ -3,7 +3,7 @@
    Bay·ya · Labirinto
    Camada visual do tema. Carrega depois do CSS base da Tray.
    A parede (Areia do Deserto) e os rótulos impressos com as estampas das caixas.
-   Nada se move sozinho: a página só responde a quem passa o mouse ou toca. Quinn Display nos nomes, Sweet Sans Pro na leitura.
+   Só as fotos da abertura passam sozinhas; o resto só responde a quem passa o mouse ou toca. Quinn Display nos nomes, Sweet Sans Pro na leitura.
    Cores e estampas: elements/css-variables.html
    ========================================================================== */
 
@@ -314,7 +314,8 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 /* --------------------------------------------------------------------------
    Carrossel (abertura da home e página do produto)
    A foto que entra passa por cima da anterior e deixa à vista uma lasca do que ficou embaixo.
-   É a rolagem do próprio navegador: desliza com o dedo, e no computador troca no clique ou nas miniaturas. Nunca anda sozinho.
+   É a rolagem do próprio navegador: desliza com o dedo, e no computador troca no clique ou nas miniaturas.
+   Na abertura da home as fotos também passam sozinhas, devagar; na página do produto, nunca.
    -------------------------------------------------------------------------- */
 :where(.b-carrossel) { --formato: 4 / 5; }
 .b-carrossel { --lasca: clamp(5px, .6vw, 9px); position: relative; container-type: inline-size; }
@@ -325,10 +326,11 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-carrossel__parada { position: absolute; top: 0; bottom: 0; left: calc(var(--i) / var(--n) * 100%); width: calc(100% / var(--n)); scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
 .b-quadro { position: sticky; --recuo: calc(min(var(--i), 1) * var(--lasca)); left: var(--recuo); flex: none; box-sizing: border-box; width: calc(100% / var(--n) - var(--recuo)); height: calc(100cqw / (var(--formato))); margin-left: var(--recuo) !important; overflow: hidden; background: var(--b-parede); }
 .b-quadro img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.b-quadro--volta { --recuo: 0px; }
 .b-quadro--par { display: grid; grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: var(--lasca); }
 @media (hover: hover) {
-  .is-carrossel .b-carrossel__trilho { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M17 26h18M28.5 19.5L35 26l-6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, e-resize; }
-  .is-carrossel .b-carrossel__trilho.is-volta { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M35 26H17M23.5 19.5L17 26l6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, w-resize; }
+  .b-produto .is-carrossel .b-carrossel__trilho { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M17 26h18M28.5 19.5L35 26l-6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, e-resize; }
+  .b-produto .is-carrossel .b-carrossel__trilho.is-volta { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='25' fill='%23F3EFE9'/%3E%3Cpath d='M35 26H17M23.5 19.5L17 26l6.5 6.5' fill='none' stroke='%233D1C22' stroke-width='1.2'/%3E%3C/svg%3E") 26 26, w-resize; }
 }
 .b-minis { position: absolute; top: clamp(8px, 1.1vw, 16px); right: clamp(8px, 1.1vw, 16px); display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
 .b-app .b-mini { display: block; width: auto; min-width: 0; height: auto; margin: 0; padding: 3px; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: pointer; }
