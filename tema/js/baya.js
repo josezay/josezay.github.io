@@ -218,7 +218,6 @@
       if (!anda) parou = setTimeout(assenta, 140);
     }, { passive: true });
     trilho.addEventListener('click', function (e) { larga(); ir(volta(e) ? alvo - 1 : (alvo + 1) % total); });
-    trilho.addEventListener('mousemove', function (e) { trilho.classList.toggle('is-volta', volta(e)); });
     trilho.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault(); larga(); ir(alvo + (e.key === 'ArrowRight' ? 1 : -1));
