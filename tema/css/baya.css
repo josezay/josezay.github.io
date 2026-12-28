@@ -188,6 +188,14 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-rotulo { position: relative; background: var(--chao); color: var(--tinta); overflow: hidden; }
 .b-rotulo__estampa { position: absolute; inset: 0; background: var(--trama); -webkit-mask: var(--estampa) 50% 50% / 420px auto; mask: var(--estampa) 50% 50% / 420px auto; opacity: .55; transition: opacity .5s ease; }
 .b-app .b-rotulo__nome { position: absolute; inset: 20px 0; display: grid; align-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--t-nome); line-height: 1; letter-spacing: -.005em; text-transform: lowercase; text-wrap: balance; }
+/* a aquarela do cartão da fragrância, em cima do rótulo; o nome fica embaixo, sobre a cor da caixa.
+   A área do nome é medida em letras: igual para todos até sete letras, e só cresce se o nome não couber.
+   O branco do papel da aquarela vira o papel da marca (multiply). --x e --y: a parte do cartão que aparece. */
+.b-cartao { position: relative; display: block; overflow: hidden; background: var(--b-papel); }
+.b-cartao img { position: absolute; left: var(--x); top: var(--y); display: block; width: auto; max-width: none; height: 160%; transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)); mix-blend-mode: multiply; }
+.b-rotulo--cartao { display: flex; flex-direction: column; contain: size; } /* quem manda na altura é a foto; nome comprido quebra em duas linhas */
+.b-rotulo--cartao .b-cartao { flex: 1 0 30%; }
+.b-app .b-rotulo--cartao .b-rotulo__nome { position: relative; inset: auto; flex: 0 1 auto; box-sizing: border-box; min-height: calc(var(--t-nome) * 4.6); padding: calc(var(--t-nome) * .6) 0; }
 .b-peca__legenda { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding-top: 14px; font: 400 16px/1.4 var(--b-sweet); }
 .b-peca__preco { min-height: 1.4em; }
 .b-peca__tipo { flex: 1 0 100%; font-size: 14px; color: var(--b-carvao); }
@@ -349,15 +357,7 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-app .b-piramide__nivel h3 { font: 400 clamp(12px, 2.5cqw, 16px)/1.3 var(--b-sweet); margin-bottom: 1cqw; }
 .b-piramide__nivel p { max-width: 15em; font: 300 clamp(17px, 4.5cqw, 34px)/1.14 var(--b-quinn); text-wrap: balance; }
 
-/* o cartão da fragrância: a aquarela inteira e, ao lado, o rótulo com as sensações, como uma peça da vitrine.
-   O branco da aquarela vira o papel da marca (multiply). A tira fica com o que sobra da proporção do cartão. */
-.b-quadro--cartao { --arte: calc(100cqw / (var(--formato)) * 1080 / 1668); display: grid; grid-template: 100% / var(--arte) minmax(0, 1fr); background: var(--b-papel); color: var(--tinta); }
-.b-quadro--cartao img { mix-blend-mode: multiply; }
-.b-cartao__tira { position: relative; background: var(--chao); overflow: hidden; }
-.b-cartao__palavras { position: absolute; inset: 5cqw 0; display: grid; align-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font: italic 300 8cqw/1.1 var(--b-quinn); letter-spacing: -.012em; text-transform: lowercase; }
-.b-cartao__palavras--frase { font-size: 5.4cqw; text-wrap: balance; }
-
-/* as sensações sem cartão: o rótulo aberto na página inteira */
+/* as sensações: o rótulo aberto na página inteira */
 .b-quadro--sensacao { display: flex; flex-direction: column; justify-content: flex-end; padding: 7cqw; background: var(--chao); color: var(--tinta); }
 .b-quadro--sensacao > p { position: relative; }
 .b-sensacao__abre { max-width: 19em; margin-bottom: 5cqw !important; font: 400 clamp(14px, 3cqw, 20px)/1.45 var(--b-sweet); text-wrap: pretty; }
@@ -378,6 +378,10 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-lombada__nome--longo { font-size: calc(var(--lom) * .46); }
 .b-lombada__nome--mini { font-size: calc(var(--lom) * .32); }
 .b-lombada svg { position: relative; width: 34px; height: 34px; flex: none; }
+.b-lombada--cartao { padding-bottom: 0; }
+.b-lombada--cartao .b-cartao { flex: 1 1 0; align-self: stretch; margin-top: 30px; }
+.b-lombada--cartao .b-cartao img { height: 135%; }
+.b-lombada--cartao svg { margin: 30px 0; }
 .b-produto__capa { grid-area: capa; }
 .b-produto__historia { grid-area: historia; padding: clamp(40px, 8vh, 90px) clamp(20px, 3.4vw, 60px); font-size: 17px; line-height: 1.7; }
 .b-produto__historia:empty { display: none; }
@@ -580,6 +584,9 @@ html:has(.b-recaptcha) .grecaptcha-badge { visibility: hidden; }
 @media (max-width: 899.98px) {
   .b-produto { grid-template-columns: clamp(58px, 15vw, 84px) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'lom capa' 'ficha ficha' 'historia historia' 'fotos fotos'; --lom: clamp(58px, 15vw, 84px); }
   .b-lombada { position: relative; top: 0; height: 100%; padding: 22px 0; }
+  .b-lombada--cartao { padding-bottom: 0; }
+  .b-lombada--cartao .b-cartao { margin-top: 18px; }
+  .b-lombada--cartao svg { margin: 16px 0; }
   .b-produto__ficha { position: static; min-height: 0; padding: 34px var(--b-margem) 0; }
   .b-ficha.product-form { max-width: none; }
   .b-produto__historia { padding: 56px var(--b-margem) 40px; }

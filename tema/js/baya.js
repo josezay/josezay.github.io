@@ -149,7 +149,6 @@
   function no(tag, classe, texto) { var n = document.createElement(tag); if (classe) n.className = classe; if (texto) n.textContent = texto; return n; }
   function quadros(achado, abre) {
     var fita = $('.b-produto .b-carrossel__fita'); if (!fita) return;
-    var cartoes = $$('[data-b-cartao]', fita), antes = cartoes[0] || null; // o cartao da fragrancia fecha o carrossel
     if (achado.saida && achado.coracao && achado.fundo) {
       var q = no('figure', 'b-quadro b-quadro--piramide'), pir = no('div', 'b-piramide');
       q.setAttribute('data-nome', 'Pir\u00e2mide olfativa');
@@ -157,12 +156,9 @@
       [['Sa\u00edda', achado.saida], ['Cora\u00e7\u00e3o', achado.coracao], ['Fundo', achado.fundo]].forEach(function (x) {
         var d = no('div', 'b-piramide__nivel'); d.appendChild(no('h3', '', x[0])); d.appendChild(no('p', '', x[1])); pir.appendChild(d);
       });
-      q.appendChild(pir); fita.insertBefore(q, antes);
+      q.appendChild(pir); fita.appendChild(q);
     }
-    if (achado.sensacao && cartoes.length === 1) { // as sensacoes vao escritas ao lado da aquarela
-      var dito = $('.b-cartao__palavras', antes); dito.textContent = achado.sensacao.replace(/\.$/, '');
-      if (dito.textContent.length > 34) dito.className += ' b-cartao__palavras--frase';
-    } else if (achado.sensacao) {
+    if (achado.sensacao) {
       var s = no('figure', 'b-quadro b-quadro--sensacao'), txt = achado.sensacao.replace(/\.$/, '');
       var partes = txt.split(/\s*,\s*|\s+e\s+/), maior = Math.max.apply(null, partes.map(function (x) { return x.length; }));
       var frase = partes.length > 3 || maior > 16, p = no('p', 'b-sensacao__palavras' + (frase ? ' b-sensacao__palavras--frase' : maior > 10 ? ' b-sensacao__palavras--longas' : ''), frase ? txt : '');
@@ -172,7 +168,7 @@
       if (!frase) partes.forEach(function (x, i) { // "frescor, / liberdade / e aconchego"
         p.appendChild(no('span', '', (i && i === partes.length - 1 ? 'e ' : '') + x + (i < partes.length - 2 ? ',' : ''))); p.appendChild(document.createTextNode(' '));
       });
-      s.appendChild(p); fita.insertBefore(s, antes);
+      s.appendChild(p); fita.appendChild(s);
     }
   }
 
@@ -191,7 +187,7 @@
     fita.style.setProperty('--n', total); caixa.classList.add('is-carrossel');
     trilho.tabIndex = 0; trilho.setAttribute('role', 'group'); trilho.setAttribute('aria-label', 'Imagens de ' + nome);
     minis.setAttribute('role', 'group'); minis.setAttribute('aria-label', 'Escolher imagem');
-    var fotos = qs.filter(function (q) { return $('img', q) && !q.hasAttribute('data-nome'); }).length;
+    var fotos = qs.filter(function (q) { return $('img', q); }).length;
     qs.forEach(function (q, i) {
       q.style.setProperty('--i', i);
       parada(i);
