@@ -188,14 +188,16 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-rotulo { position: relative; background: var(--chao); color: var(--tinta); overflow: hidden; }
 .b-rotulo__estampa { position: absolute; inset: 0; background: var(--trama); -webkit-mask: var(--estampa) 50% 50% / 420px auto; mask: var(--estampa) 50% 50% / 420px auto; opacity: .55; transition: opacity .5s ease; }
 .b-app .b-rotulo__nome { position: absolute; inset: 20px 0; display: grid; align-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--t-nome); line-height: 1; letter-spacing: -.005em; text-transform: lowercase; text-wrap: balance; }
-/* a aquarela do cartão da fragrância, em cima do rótulo; o nome fica embaixo, sobre a cor da caixa.
-   A área do nome é medida em letras: igual para todos até sete letras, e só cresce se o nome não couber.
-   O branco do papel da aquarela vira o papel da marca (multiply). --x e --y: a parte do cartão que aparece. */
-.b-cartao { position: relative; display: block; overflow: hidden; background: var(--b-papel); }
-.b-cartao img { position: absolute; left: var(--x); top: var(--y); display: block; width: auto; max-width: none; height: 160%; transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)); mix-blend-mode: multiply; }
-.b-rotulo--cartao { display: flex; flex-direction: column; contain: size; } /* quem manda na altura é a foto; nome comprido quebra em duas linhas */
-.b-rotulo--cartao .b-cartao { flex: 1 0 30%; }
-.b-app .b-rotulo--cartao .b-rotulo__nome { position: relative; inset: auto; flex: 0 1 auto; box-sizing: border-box; min-height: calc(var(--t-nome) * 4.6); padding: calc(var(--t-nome) * .6) 0; }
+/* a aquarela do cartão da fragrância na barra inteira, na etiqueta da vitrine e na lombada do produto.
+   O branco do papel da aquarela vira o papel da marca (multiply). --x: a parte do cartão que aparece, da esquerda à direita.
+   Atrás do nome, um degradê do papel clareia a imagem: na etiqueta sobe da base, na lombada desce do alto. */
+.b-cartao { position: absolute; inset: 0; overflow: hidden; background: var(--b-papel); }
+.b-cartao img { position: absolute; left: var(--x); top: 0; display: block; width: auto; max-width: none; height: 100%; transform: translateX(calc(var(--x) * -1)); mix-blend-mode: multiply; }
+.b-rotulo--cartao, .b-lombada--cartao { --tinta: color-mix(in srgb, var(--b-bordo) 70%, #000); }
+.b-app .b-rotulo--cartao .b-rotulo__nome, .b-lombada--cartao .b-lombada__nome { font-weight: 400 !important; }
+.b-cartao::after { content: ''; position: absolute; inset: 0; --p: var(--b-papel); background: linear-gradient(to top, color-mix(in srgb, var(--p) 95%, transparent) 0 26%, color-mix(in srgb, var(--p) 84%, transparent) 38%, color-mix(in srgb, var(--p) 48%, transparent) 52%, color-mix(in srgb, var(--p) 16%, transparent) 64%, transparent 74%); }
+.b-lombada .b-cartao::after { background: linear-gradient(color-mix(in srgb, var(--p) 95%, transparent) 0 22%, color-mix(in srgb, var(--p) 82%, transparent) 30%, color-mix(in srgb, var(--p) 44%, transparent) 40%, color-mix(in srgb, var(--p) 14%, transparent) 49%, transparent 57%); }
+.b-lombada--cartao svg { display: none; } /* fica no código: a miniatura das sensações copia o símbolo daqui */
 .b-peca__legenda { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding-top: 14px; font: 400 16px/1.4 var(--b-sweet); }
 .b-peca__preco { min-height: 1.4em; }
 .b-peca__tipo { flex: 1 0 100%; font-size: 14px; color: var(--b-carvao); }
@@ -378,10 +380,6 @@ a:hover .b-elo, .b-elo:hover { background-size: 34% 1px; }
 .b-lombada__nome--longo { font-size: calc(var(--lom) * .46); }
 .b-lombada__nome--mini { font-size: calc(var(--lom) * .32); }
 .b-lombada svg { position: relative; width: 34px; height: 34px; flex: none; }
-.b-lombada--cartao { padding-bottom: 0; }
-.b-lombada--cartao .b-cartao { flex: 1 1 0; align-self: stretch; margin-top: 30px; }
-.b-lombada--cartao .b-cartao img { height: 135%; }
-.b-lombada--cartao svg { margin: 30px 0; }
 .b-produto__capa { grid-area: capa; }
 .b-produto__historia { grid-area: historia; padding: clamp(40px, 8vh, 90px) clamp(20px, 3.4vw, 60px); font-size: 17px; line-height: 1.7; }
 .b-produto__historia:empty { display: none; }
@@ -584,9 +582,6 @@ html:has(.b-recaptcha) .grecaptcha-badge { visibility: hidden; }
 @media (max-width: 899.98px) {
   .b-produto { grid-template-columns: clamp(58px, 15vw, 84px) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'lom capa' 'ficha ficha' 'historia historia' 'fotos fotos'; --lom: clamp(58px, 15vw, 84px); }
   .b-lombada { position: relative; top: 0; height: 100%; padding: 22px 0; }
-  .b-lombada--cartao { padding-bottom: 0; }
-  .b-lombada--cartao .b-cartao { margin-top: 18px; }
-  .b-lombada--cartao svg { margin: 16px 0; }
   .b-produto__ficha { position: static; min-height: 0; padding: 34px var(--b-margem) 0; }
   .b-ficha.product-form { max-width: none; }
   .b-produto__historia { padding: 56px var(--b-margem) 40px; }
